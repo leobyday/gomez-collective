@@ -474,8 +474,8 @@ const LANDING_HTML = `<!DOCTYPE html>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{
-      --bg:#ecf1f3;--surface:#ffffff;--text:#3d3838;--body:#706b6b;
-      --olive:#847e65;--dim:#b8b7b7;--divider:#d9d9d9;--dark:#333333;
+      --bg:#ecf1f3;--surface:#ffffff;--text:#3d3838;--body:#4e4949;
+      --olive:#847e65;--dim:#8a8585;--divider:#d9d9d9;--dark:#2a2a2a;
       --serif:'Sorts Mill Goudy',Georgia,serif;
       --sans:'Jost',sans-serif;--mono:'Source Code Pro',monospace;
     }
@@ -512,13 +512,13 @@ const LANDING_HTML = `<!DOCTYPE html>
 
     .page{max-width:900px;margin:0 auto;padding:0 80px 100px}
 
-    .hero{min-height:calc(100vh - 157px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 0;border-bottom:1px solid var(--divider)}
+    .hero{padding:100px 0 80px;border-bottom:1px solid var(--divider)}
     .hero-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--olive);margin-bottom:16px;animation:fadeUp .6s ease both;animation-delay:.1s}
     .hero-headline{font-size:clamp(52px,8vw,96px);font-weight:400;line-height:1;margin-bottom:12px;animation:fadeUp .6s ease both;animation-delay:.25s}
     .hero-headline span{font-family:'Nabla',sans-serif;font-palette:--nabla-sunset;letter-spacing:-.01em}
     .nabla-inline{font-family:'Nabla',sans-serif;font-palette:--nabla-sunset;font-size:15px;letter-spacing:-.01em;vertical-align:middle;line-height:1;display:inline-block}
     .hero-tagline{font-size:18px;color:var(--dark);margin-bottom:0;line-height:1.65;animation:fadeUp .6s ease both;animation-delay:.4s}
-    .hero-marquee{width:100%;overflow:hidden;margin:100px 0;-webkit-mask:linear-gradient(to right,transparent,black 12%,black 88%,transparent);mask:linear-gradient(to right,transparent,black 12%,black 88%,transparent);animation:fadeUp .6s ease both;animation-delay:.55s}
+    .hero-marquee{width:100%;overflow:hidden;margin:64px 0;-webkit-mask:linear-gradient(to right,transparent,black 12%,black 88%,transparent);mask:linear-gradient(to right,transparent,black 12%,black 88%,transparent);animation:fadeUp .6s ease both;animation-delay:.55s}
     .hero-marquee:hover .hero-marquee-track{animation-play-state:paused}
     .hero-marquee-track{display:flex;gap:48px;animation:marquee 56s linear infinite;width:max-content}
     .hero-marquee-item{display:flex;align-items:center;gap:12px;flex-shrink:0}
@@ -546,10 +546,13 @@ const LANDING_HTML = `<!DOCTYPE html>
     .scroll-down-arrow{font-size:18px;animation:bob 1.6s ease-in-out infinite}
     @media(prefers-reduced-motion:reduce){.scroll-down-arrow{animation:none}}
 
-    .section{padding:64px 0;border-bottom:1px solid var(--divider)}
+    .section{padding:64px 0;border-bottom:1px solid var(--divider);opacity:0;transform:translateY(28px);transition:opacity 0.7s ease,transform 0.7s ease}
     .section:last-of-type{border-bottom:none}
-    .section-label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--olive);margin-bottom:28px;text-align:center}
-    .section-title{font-family:var(--serif);font-size:clamp(24px,3vw,36px);font-weight:400;color:var(--text);margin-bottom:36px;line-height:1.2;text-align:center}
+    .section.in-view{opacity:1;transform:none}
+    .section-label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--olive);margin-bottom:28px}
+    .section-label::before{content:'';display:block;width:0;height:1px;background:var(--olive);opacity:.6;margin-bottom:14px;transition:width 0.5s ease 0.2s}
+    .section.in-view .section-label::before{width:28px}
+    .section-title{font-family:var(--serif);font-size:clamp(28px,3vw,42px);font-weight:400;color:var(--text);margin-bottom:36px;line-height:1.15}
 
     .steps-list{display:flex;flex-direction:column}
     .step{display:grid;grid-template-columns:40px 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--divider);align-items:start}
@@ -575,7 +578,8 @@ const LANDING_HTML = `<!DOCTYPE html>
     .install-panel.active{display:block}
 
     .commands-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--divider);border:1px solid var(--divider);border-radius:10px;overflow:hidden}
-    .command-card{background:var(--surface);padding:24px 28px}
+    .command-card{background:var(--surface);padding:24px 28px;transition:background 0.2s ease}
+    .command-card:hover{background:#f5f7f8}
     .command-name{font-family:var(--mono);font-size:13px;color:var(--olive);margin-bottom:8px;letter-spacing:.04em}
     .command-desc{font-size:15px;color:var(--text);line-height:1.6;margin-bottom:10px}
     .command-example{font-family:var(--mono);font-size:12px;color:var(--dim);line-height:1.6}
@@ -633,7 +637,7 @@ const LANDING_HTML = `<!DOCTYPE html>
 
     @media(max-width:768px){
       .site-nav,.page,.site-footer{padding-left:20px;padding-right:20px}
-      .hero{padding:60px 0;min-height:calc(100vh - 157px)}
+      .hero{padding:64px 0 48px}
       .url-box{max-width:100%}
       .url-text{font-size:12px;padding:12px 12px}
       .commands-grid{grid-template-columns:1fr}
@@ -731,11 +735,6 @@ const LANDING_HTML = `<!DOCTYPE html>
       <button class="hero-cta-btn" onclick="document.getElementById('install-steps').scrollIntoView({behavior:'smooth'})">How to connect <span class="hero-cta-arrow">↓</span></button>
     </div>
   </section>
-
-  <div class="scroll-down">
-    <span>scroll down</span>
-    <span class="scroll-down-arrow">↓</span>
-  </div>
 
   <section class="section">
     <p class="section-label">Why it exists</p>
@@ -1219,6 +1218,22 @@ const LANDING_HTML = `<!DOCTYPE html>
       navigator.clipboard.writeText(LP_SKILL).then(function() { flashCopied('lpSkillCopyBtn') }).catch(lpFallback)
     } else { lpFallback() }
   })
+
+  // Scroll reveal for sections
+  var revealSections = document.querySelectorAll('.section')
+  if ('IntersectionObserver' in window) {
+    var sectionObs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view')
+          sectionObs.unobserve(e.target)
+        }
+      })
+    }, { threshold: 0.07, rootMargin: '0px 0px -48px 0px' })
+    revealSections.forEach(function(s) { sectionObs.observe(s) })
+  } else {
+    revealSections.forEach(function(s) { s.classList.add('in-view') })
+  }
 
   // Track install steps viewed
   var steps = document.querySelector('#install-steps')
