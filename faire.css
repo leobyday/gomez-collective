@@ -6,7 +6,7 @@
   --color-surface: #ffffff;
   --color-text:    #3d3838;
   --color-body:    #706b6b;
-  --color-olive:   #847e65;
+  --color-olive:   #5b7d90;
   --color-muted:   #979797;
   --color-dim:     #b8b7b7;
   --font-serif:    'Sorts Mill Goudy', Georgia, serif;
@@ -103,7 +103,7 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 72px 96px 64px;
+  padding: 52px 72px 44px;
   opacity: 0;
   transition: opacity 0.45s ease;
   pointer-events: none;
@@ -116,11 +116,11 @@ html, body {
 
 .slide-inner {
   width: 100%;
-  max-width: 860px;
+  max-width: 1120px;
 }
 
 .slide-inner--wide {
-  max-width: 980px;
+  max-width: 1240px;
 }
 
 /* ── Slide 1 — Welcome ───────────────────────────────────── */
@@ -159,48 +159,75 @@ html, body {
 .about-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0;
   border-top: 1px solid var(--color-dim);
   border-bottom: 1px solid var(--color-dim);
-  margin-bottom: 44px;
+  margin-bottom: 28px;
 }
 
 .about-stat {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 24px 0;
+  gap: 5px;
+  padding: 18px 0;
+}
+.about-stat:not(:nth-child(3n)) {
+  padding-right: 22px;
   border-right: 1px solid var(--color-dim);
 }
-.about-stat:first-child { padding-right: 28px; }
-.about-stat:nth-child(2) { padding: 24px 28px; }
-.about-stat:last-child { padding-left: 28px; border-right: none; }
+.about-stat:not(:nth-child(3n+1)) {
+  padding-left: 22px;
+}
+.about-stat:nth-child(n+4) {
+  border-top: 1px solid var(--color-dim);
+}
 
 .about-stat-num {
   font-family: var(--font-serif);
-  font-size: 30px;
+  font-size: 28px;
   font-weight: 400;
   color: var(--color-text);
   line-height: 1;
 }
 
-.about-stat-label {
-  font-size: 16px;
-  font-weight: 300;
-  color: var(--color-body);
-  letter-spacing: 0.04em;
+.about-stat-num--sm {
+  font-size: 24px;
+  line-height: 1.1;
 }
 
-.about-bio {
-  font-size: 20px;
+.about-stat-num--italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--color-olive);
+  line-height: 1.2;
+}
+
+.about-stat-label {
+  font-size: 15px;
   font-weight: 300;
-  line-height: 1.8;
-  color: var(--color-text);
-  padding-left: 20px;
-  border-left: 2px solid var(--color-olive);
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  color: var(--color-body);
+  letter-spacing: 0.02em;
+}
+
+/* ── Photo gallery ───────────────────────────────────────── */
+.about-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.about-photo-card {
+  border-radius: 8px;
+  overflow: hidden;
+  height: 160px;
+  background: var(--color-dim);
+}
+
+.about-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* ── Slide 3 — Work ──────────────────────────────────────── */
@@ -232,6 +259,12 @@ html, body {
   pointer-events: none;
   z-index: 0;
   opacity: 0.6;
+}
+
+.work-shadow--tight {
+  inset: 6px;
+  filter: blur(14px);
+  opacity: 0.45;
 }
 
 .work-thumb {
@@ -402,12 +435,36 @@ a.s-eyebrow:hover { border-color: var(--color-olive); }
   opacity: 0.8;
 }
 
-/* ── Slide 5 — AminoChain deep dive ─────────────────────── */
+/* ── Deepdive shared visual area (AminoChain) ────────────── */
+.deepdive-visuals {
+  position: relative;
+  height: 56px;
+  margin: 14px 0 20px;
+}
+
+.deepdive-visual-shared {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  display: flex;
+  align-items: center;
+}
+
+.deepdive-visual-shared.is-active { opacity: 1; }
+
+.deepdive-visual-shared svg {
+  width: 280px;
+  height: auto;
+  display: block;
+}
+
+/* ── Deepdive grid ───────────────────────────────────────── */
 .deepdive-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 32px 52px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0 36px;
+  align-items: start;
 }
 
 .deepdive-cell {
@@ -415,24 +472,61 @@ a.s-eyebrow:hover { border-color: var(--color-olive); }
   border-top: 1px solid var(--color-dim);
 }
 
-.deepdive-label {
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.deepdive-num {
+  font-size: 12px;
+  font-weight: 400;
   color: var(--color-olive);
-  margin-bottom: 12px;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+
+.deepdive-label {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--color-text);
+  line-height: 1.25;
+  margin-bottom: 14px;
+  text-transform: none;
+  letter-spacing: 0;
+  text-align: left;
 }
 
 .deepdive-body {
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 300;
   line-height: 1.75;
   color: var(--color-text);
   opacity: 0.85;
+  text-align: left;
 }
 
-/* ── Slide 6 — Process ───────────────────────────────────── */
+.deepdive-body p + p {
+  margin-top: 10px;
+}
+
+/* SVG diagrams — hidden by default, revealed on cell hover */
+.deepdive-visual {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.3s ease, opacity 0.25s ease, margin-bottom 0.25s ease;
+  margin-bottom: 0;
+}
+
+.deepdive-visual svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.deepdive-cell:hover .deepdive-visual {
+  max-height: 70px;
+  opacity: 1;
+  margin-bottom: 14px;
+}
+
+/* ── Process ─────────────────────────────────────────────── */
 .process-list {
   display: flex;
   flex-direction: column;
@@ -538,48 +632,59 @@ a.s-eyebrow:hover { border-color: var(--color-olive); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes drawLine {
+  from { stroke-dashoffset: 40; }
+  to   { stroke-dashoffset: 0; }
+}
+
 /* Slide 1 — Welcome */
 .slide[data-slide="1"].is-active .s-eyebrow  { animation: fadeUp 0.4s ease 0.08s backwards; }
 .slide[data-slide="1"].is-active .s-headline { animation: fadeUp 0.5s ease 0.22s backwards; }
 
 /* Slide 2 — About me */
-.slide[data-slide="2"].is-active .s-title    { animation: fadeUp 0.4s ease 0.08s backwards; }
-.slide[data-slide="2"].is-active .about-stats { animation: fadeUp 0.4s ease 0.22s backwards; }
-.slide[data-slide="2"].is-active .about-bio  { animation: fadeUp 0.4s ease 0.44s backwards; }
+.slide[data-slide="2"].is-active .s-title      { animation: fadeUp 0.4s ease 0.08s backwards; }
+.slide[data-slide="2"].is-active .about-stats  { animation: fadeUp 0.4s ease 0.22s backwards; }
+.slide[data-slide="2"].is-active .about-gallery { animation: fadeUp 0.4s ease 0.4s backwards; }
 
 /* Slide 3 — The work */
 .slide[data-slide="3"].is-active .s-title            { animation: fadeUp 0.4s ease 0.08s backwards; }
 .slide[data-slide="3"].is-active .work-card:nth-child(1) { animation: fadeUp 0.4s ease 0.22s backwards; }
-/* work-card:nth-child(2) is .work-reveal — revealed by click, not slide enter */
 
-/* Slide 4 — Why these two */
-.slide[data-slide="4"].is-active .s-title                 { animation: fadeUp 0.4s ease 0.08s backwards; }
-.slide[data-slide="4"].is-active .why-col:not(.why-reveal) { animation: fadeUp 0.4s ease 0.22s backwards; }
+/* Slides 4 & 6 — Deepdive (AminoChain + Roku) */
+.slide[data-slide="4"].is-active .s-eyebrow,
+.slide[data-slide="6"].is-active .s-eyebrow { animation: fadeUp 0.4s ease 0.08s backwards; }
 
-/* Slides 5 & 7 — Deepdive (AminoChain + Roku) */
+.slide[data-slide="4"].is-active .deepdive-cell:nth-child(1),
+.slide[data-slide="6"].is-active .deepdive-cell:nth-child(1) { animation: fadeUp 0.4s ease 0.22s backwards; }
+
+/* AminoChain deepdive — animate connector lines on slide enter */
+.aminochain-line {
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+}
+.slide[data-slide="4"].is-active .aminochain-line--l {
+  animation: drawLine 0.45s ease 0.5s forwards;
+}
+.slide[data-slide="4"].is-active .aminochain-line--r {
+  animation: drawLine 0.45s ease 0.7s forwards;
+}
+
+/* Slides 5 & 7 — Process (AminoChain + Roku) */
 .slide[data-slide="5"].is-active .s-eyebrow,
 .slide[data-slide="7"].is-active .s-eyebrow { animation: fadeUp 0.4s ease 0.08s backwards; }
 
-/* Only animate first cell on slide enter — cells 2-4 are .cell-hidden, revealed by click */
-.slide[data-slide="5"].is-active .deepdive-cell:nth-child(1),
-.slide[data-slide="7"].is-active .deepdive-cell:nth-child(1) { animation: fadeUp 0.4s ease 0.22s backwards; }
+.slide[data-slide="5"].is-active .process-item:nth-child(1),
+.slide[data-slide="7"].is-active .process-item:nth-child(1) { animation: fadeUp 0.4s ease 0.22s backwards; }
+.slide[data-slide="5"].is-active .process-item:nth-child(2),
+.slide[data-slide="7"].is-active .process-item:nth-child(2) { animation: fadeUp 0.4s ease 0.36s backwards; }
+.slide[data-slide="5"].is-active .process-item:nth-child(3),
+.slide[data-slide="7"].is-active .process-item:nth-child(3) { animation: fadeUp 0.4s ease 0.5s backwards; }
 
-/* Slides 6 & 8 — Process (AminoChain + Roku) */
-.slide[data-slide="6"].is-active .s-eyebrow,
-.slide[data-slide="8"].is-active .s-eyebrow { animation: fadeUp 0.4s ease 0.08s backwards; }
-
-.slide[data-slide="6"].is-active .process-item:nth-child(1),
-.slide[data-slide="8"].is-active .process-item:nth-child(1) { animation: fadeUp 0.4s ease 0.22s backwards; }
-.slide[data-slide="6"].is-active .process-item:nth-child(2),
-.slide[data-slide="8"].is-active .process-item:nth-child(2) { animation: fadeUp 0.4s ease 0.36s backwards; }
-.slide[data-slide="6"].is-active .process-item:nth-child(3),
-.slide[data-slide="8"].is-active .process-item:nth-child(3) { animation: fadeUp 0.4s ease 0.5s backwards; }
-
-/* Slide 9 — Why Faire */
-.slide[data-slide="9"].is-active .s-title            { animation: fadeUp 0.4s ease 0.08s backwards; }
-.slide[data-slide="9"].is-active .faire-line:nth-child(2) { animation: fadeUp 0.4s ease 0.22s backwards; }
-.slide[data-slide="9"].is-active .faire-line:nth-child(3) { animation: fadeUp 0.4s ease 0.38s backwards; }
-.slide[data-slide="9"].is-active .faire-line:nth-child(4) { animation: fadeUp 0.4s ease 0.54s backwards; }
+/* Slide 8 — Why Faire */
+.slide[data-slide="8"].is-active .s-title            { animation: fadeUp 0.4s ease 0.08s backwards; }
+.slide[data-slide="8"].is-active .faire-line:nth-child(2) { animation: fadeUp 0.4s ease 0.22s backwards; }
+.slide[data-slide="8"].is-active .faire-line:nth-child(3) { animation: fadeUp 0.4s ease 0.38s backwards; }
+.slide[data-slide="8"].is-active .faire-line:nth-child(4) { animation: fadeUp 0.4s ease 0.54s backwards; }
 
 /* ── Topbar actions ──────────────────────────────────────── */
 .pres-topbar-actions {

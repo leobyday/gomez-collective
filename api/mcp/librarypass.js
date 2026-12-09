@@ -475,7 +475,7 @@ const LANDING_HTML = `<!DOCTYPE html>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{
       --bg:#ecf1f3;--surface:#ffffff;--text:#3d3838;--body:#4e4949;
-      --olive:#847e65;--dim:#8a8585;--divider:#d9d9d9;--dark:#2a2a2a;
+      --olive:#5b7d90;--dim:#8a8585;--divider:#d9d9d9;--dark:#2a2a2a;
       --serif:'Sorts Mill Goudy',Georgia,serif;
       --sans:'Jost',sans-serif;--mono:'Source Code Pro',monospace;
     }

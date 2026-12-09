@@ -33,6 +33,37 @@
 
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="case.css">
+  <style>
+    /* ── Bento stat grid (Problem section) ── */
+    .nv-stat-bento {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 2.5rem;
+    }
+    .nv-stat-card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-divider);
+      border-radius: 10px;
+      padding: 28px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nv-stat-card--wide { grid-column: 1 / -1; }
+    @media (max-width: 600px) {
+      .nv-stat-bento { grid-template-columns: 1fr; }
+      .nv-stat-card--wide { grid-column: 1; }
+    }
+    .nv-body ul {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .nv-body li { line-height: 1.7; }
+  </style>
 </head>
 <body>
   <!-- ─── Nav wrapper (1100px) ────────────────────────── -->
@@ -163,21 +194,10 @@
         <p class="nv-label">THE PROBLEM</p>
         <h2>Specimen collection lived offline in legacy tools.</h2>
         <div class="nv-body">
-          <p>Biobanks were managing donor relationships through spreadsheets and phone calls. Researchers couldn't search or filter available specimens at scale. Every new partner meant a new one-off process.</p>
-        </div>
-        <div class="nv-stat-row">
-          <div class="nv-stat">
-            <span class="nv-n">270M+</span>
-            <span class="nv-stat-label">specimens in US biobanks alone</span>
-          </div>
-          <div class="nv-stat">
-            <span class="nv-n">4 in 5</span>
-            <span class="nv-stat-label">researchers limited by hard-to-find specimens</span>
-          </div>
-          <div class="nv-stat">
-            <span class="nv-n">53%</span>
-            <span class="nv-stat-label">of biobanks collect more than they ever release</span>
-          </div>
+          <p>Biobanks hold large inventories, and most of those samples sit unused while researchers struggle to find the ones they need.</p>
+          <p>Underused specimens. A 2019 survey of 276 biobanks found a median utilization of 10%. Biobanks targeted 40–55% and achieved 16–21%.<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6588106" target="_blank" rel="noopener" class="nv-stat-source">Biopreservation and Biobanking, 2019</a></p>
+          <p>Inventory lived in spreadsheets and phone calls. Biobanks managed donor relationships through spreadsheets and phone calls, so inventory was hard to see and act on. Researchers face the same problem: in a 2023 survey of 301 U.S. academic and government scientists, 60% of those who collect specimens stored unused samples, with a median stockpile of 300–500.<br><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10359936" target="_blank" rel="noopener" class="nv-stat-source">Journal of Biorepository Science in Applied Medicine, 2023</a></p>
+          <p>Researchers and donors could not connect. Researchers struggled to search and filter specimens at scale, and each new partner needed a one-off process. Donors needed to trust the process before they would take part.</p>
         </div>
       </section>
 
@@ -186,8 +206,13 @@
         <p class="nv-label">THE PLATFORM</p>
         <h2>A data-dense web experience for procurers and providers.</h2>
         <div class="nv-body">
-          <p>The web platform served two roles with different needs. Procurers, typically researchers and lab managers, needed to search, filter, and request specimens across complex biological criteria. Providers, typically biobank staff, needed to manage incoming requests, update specimen status, and track collection compliance.</p>
-          <p>I defined the <strong>data schemas for both roles</strong> and designed the information architecture that made the density navigable, establishing how biosamples were categorized, filtered, and surfaced across the platform.</p>
+          <p>First designer on a product with no design process. I set the foundations with engineering before designing screens.</p>
+          <ul>
+            <li><strong>Data and workflows first.</strong> I defined the specimen data schemas and mapped each collection workflow through clinical observation. The service blueprints became the product spec.</li>
+            <li><strong>Table-first for Excel users.</strong> Most users came from spreadsheets, so I kept sorting, filters and grouping by donor.</li>
+            <li><strong>A design system that outlived me.</strong> Built from primitives and semantic tokens, and adopted by an external agency.</li>
+            <li><strong>A deliberate trade-off.</strong> For privacy, the donor side moved to native. I accepted a longer timeline and used it to design the donor experience.</li>
+          </ul>
         </div>
         <div class="case-s4-images case-s4-images--shadow">
           <img src="assets/02_AminoChain/Product/Marketplace/Product1.png" alt="AminoChain product 1" loading="lazy">
@@ -337,11 +362,11 @@
         <p class="nv-label">OUTCOME</p>
         <h2>Before Series A</h2>
         <div class="nv-body">
-          <p>The platform scaled to over 500,000 biosamples across more than 50 provider partners. The design system was adopted by the external engineering agency, and the service blueprints became onboarding material for new collection partners.</p>
+          <p>The platform scaled to over 500,000 biosamples across more than 20 provider partners. The design system was adopted by the external engineering agency, and the service blueprints became onboarding material for new collection partners.</p>
         </div>
         <div class="nv-stat-row">
           <div class="nv-stat">
-            <span class="nv-n">50+</span>
+            <span class="nv-n">20+</span>
             <span class="nv-stat-label">provider partners</span>
           </div>
           <div class="nv-stat">
@@ -383,18 +408,6 @@
 
   <script src="case.js"></script>
   <script>
-    /* ── Scroll-reveal ── */
-    (function () {
-      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced) return;
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); }
-        });
-      }, { threshold: 0.08 });
-      document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
-    })();
-
     /* ── Scroll-spy ── */
     (function () {
       var links = document.querySelectorAll('.nv-sidenav a');

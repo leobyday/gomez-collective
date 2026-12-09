@@ -141,13 +141,21 @@
       'Welcome',
       'About me',
       'The work',
-      'Why these two companies',
       'AminoChain — Deep dive',
       'AminoChain — Process',
       'Roku — Deep dive',
       'Roku — Process',
       'Why Faire',
     ];
+
+    const defaultNotes = {
+      1: 'AI Designer and Founder with experience across biotech, streaming, and consumer marketplaces. I design systems end-to-end, from research and service design to prototypes in code, and I ship.\n\nI\'ve built products that connect underserved users to better infrastructure, and scaled Disney+ and Roku across 60+ international markets. I understand both sides of a marketplace, work best at the intersection of AI and data-dense product experiences, and know what it takes to expand globally in ways that account for how different markets actually operate.',
+      2: 'Why these two companies:\n\nAminoChain — Breadth in a niche space\nA very niche, pre-product market fit market: biomedical specimen procurement, where the work was defining the entire problem space from scratch: web, mobile, clinical workflows, service design, and data architecture.\n\nRoku — Depth + Experimentation\nA popular, well-understood problem space, content discovery on TV, where the work is about rigorous A/B experimentation, scalable systems, and incremental improvement across millions of users.',
+    };
+    Object.entries(defaultNotes).forEach(([idx, note]) => {
+      const key = `faire-note-${idx}`;
+      if (!localStorage.getItem(key)) localStorage.setItem(key, note);
+    });
 
     const counter  = document.getElementById('notesCounter');
     const title    = document.getElementById('notesTitle');
@@ -164,7 +172,7 @@
 
     function loadSlide(index) {
       currentSlide = index;
-      counter.textContent = `Slide ${index + 1} / ${slideTitles.length}`;
+      counter.textContent = `Slide ${index + 1} / 8`;
       title.textContent = slideTitles[index] || `Slide ${index + 1}`;
       textarea.value = localStorage.getItem(noteKey(index)) || '';
       savedDot.classList.remove('saved');

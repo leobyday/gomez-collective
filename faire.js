@@ -11,22 +11,17 @@ let step = 0;
 
 // Extra click steps per slide before advancing (index = slide index)
 // Slide 3 (idx 2): 1 step — reveal Roku work card
-// Slide 4 (idx 3): 1 step — reveal Roku why-column
-// Slide 5 (idx 4): 3 steps — reveal deepdive cells 2, 3, 4
-// Slide 7 (idx 6): 3 steps — reveal deepdive cells 2, 3, 4
-const extraSteps = [0, 0, 1, 1, 3, 0, 3, 0, 0];
+// Slide 4 (idx 3): 3 steps — reveal AminoChain deepdive cells 2, 3, 4
+// Slide 6 (idx 5): 3 steps — reveal Roku deepdive cells 2, 3, 4
+const extraSteps = [0, 0, 1, 3, 0, 3, 0, 0];
 
 const workReveal = document.querySelectorAll('.work-reveal');
-const whyReveal  = document.querySelectorAll('.why-reveal');
 
 function onStepEnter(slideIndex, s) {
   if (slideIndex === 2) {
     workReveal.forEach(el => el.classList.toggle('is-visible', s >= 1));
   }
-  if (slideIndex === 3) {
-    whyReveal.forEach(el => el.classList.toggle('is-visible', s >= 1));
-  }
-  if (slideIndex === 4 || slideIndex === 6) {
+  if (slideIndex === 3 || slideIndex === 5) {
     slides[slideIndex].querySelectorAll('.cell-hidden').forEach((cell, i) => {
       cell.classList.toggle('cell-visible', i < s);
     });
@@ -94,3 +89,20 @@ presentBtn.addEventListener('click', () => {
 notesBtn.addEventListener('click', () => {
   window.open('faire-notes.html', 'faire-notes', 'width=640,height=520,resizable=yes');
 });
+
+// AminoChain deepdive — hover reveals shared visual above columns
+const aminoGrid    = document.getElementById('aminoGrid');
+const aminoVisuals = document.getElementById('aminoVisuals');
+if (aminoGrid && aminoVisuals) {
+  const cells   = Array.from(aminoGrid.querySelectorAll('.deepdive-cell'));
+  const visuals = Array.from(aminoVisuals.querySelectorAll('.deepdive-visual-shared'));
+  cells.forEach((cell, i) => {
+    cell.addEventListener('mouseenter', () => {
+      visuals.forEach(v => v.classList.remove('is-active'));
+      if (visuals[i]) visuals[i].classList.add('is-active');
+    });
+    cell.addEventListener('mouseleave', () => {
+      visuals.forEach(v => v.classList.remove('is-active'));
+    });
+  });
+}

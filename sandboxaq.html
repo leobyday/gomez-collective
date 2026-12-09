@@ -17,101 +17,305 @@
   <script src="https://unpkg.com/@dotlottie/player-component@latest/dist/dotlottie-player.js" type="module"></script>
 
   <style>
-    /* ── Lock light mode ── */
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --color-bg: #ecf1f3;
-        --color-surface: #ffffff;
-        --color-text: #3d3838;
-        --color-muted: #979797;
-        --color-divider: #d9d9d9;
-        --color-gold: #af9315;
-      }
+    :root {
+      --accent:      #af9315;
+      --label-color: #1f4337;
+    }
+    html[data-theme="dark"] {
+      --accent:      #c9a940;
+      --label-color: #5ba882;
     }
 
     body { background: var(--color-bg); }
-
-    /* ── Nav: sticky over hero ── */
-    .sbaq-nav {
-      position: sticky;
-      top: 0;
-      z-index: 100;
+    html[data-theme="dark"] body {
+      background: linear-gradient(160deg, #1c1c20 0%, #131316 55%, #0f0f12 100%) fixed;
     }
 
-    /* ── Hero: fills viewport, sticky so cards scroll over it ── */
+    .theme-toggle { display: none !important; }
+
+    /* ── Nav ── */
+    .sbaq-nav { position: sticky; top: 0; z-index: 100; }
+
+    /* ── Slides track: tall scroll container ── */
+    .sbaq-hero-track { height: 360vh; }
+
+    /* ── Sticky slide viewport ── */
     .sbaq-hero {
       position: sticky;
-      top: 0;
-      z-index: 0;
-      height: calc(100vh - var(--hero-collapsed-h, 88px));
+      top: 88px;
+      height: calc(100vh - 88px);
+      overflow: hidden;
       background: var(--color-bg);
+      z-index: 0;
+    }
+
+    /* ── Rail: horizontal flex of slides ── */
+    .slides-rail {
+      display: flex;
+      height: 100%;
+      will-change: transform;
+    }
+
+    /* ── Each slide: full viewport width ── */
+    .slide {
+      min-width: 100vw;
+      width: 100vw;
+      height: 100%;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
     }
 
-    .sbaq-hero-inner {
+    /* ── Slide 1: full-width content ── */
+    .slide-full {
       max-width: 1100px;
       margin: 0 auto;
       padding-inline: 52px;
       width: 100%;
     }
 
-    @media (max-width: 768px) {
-      .sbaq-hero-inner { padding-inline: 20px; }
+    /* ── Slides 2 & 3: split layout ── */
+    .slide-split {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 50% 50%;
     }
 
+    .slide-col-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 4rem 3rem 4rem max(52px, calc((100vw - 1100px) / 2));
+    }
+
+    .slide-col-visual {
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem;
+    }
+
+    .slide-split--flip .slide-col-text {
+      order: 2;
+      padding: 4rem max(52px, calc((100vw - 1100px) / 2)) 4rem 3rem;
+    }
+    .slide-split--flip .slide-col-visual { order: 1; }
+
+    /* ── Progress dots ── */
+    .slide-progress {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+      z-index: 10;
+    }
+    .slide-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--color-dim);
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .slide-dot.active { background: var(--color-text); transform: scale(1.4); }
+
+    /* ── Slide counter ── */
+    .slide-counter {
+      position: absolute;
+      bottom: 1.75rem;
+      right: clamp(20px, 3vw, 52px);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--color-dim);
+      z-index: 10;
+    }
+
+    /* ── Slide typography ── */
     .sbaq-label {
       font-family: var(--font-mono);
       font-size: 11px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #1f4337;
+      color: var(--label-color);
+      margin-bottom: 2.5rem;
+    }
+
+    .slide-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--label-color);
       margin-bottom: 1.5rem;
     }
 
-    .sbaq-hero h1 {
+    .slide-headline {
       font-family: var(--font-serif);
       font-weight: 400;
-      font-size: clamp(2rem, 4.8vw, 3.2rem);
-      line-height: 1.15;
+      font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+      line-height: 1.2;
       color: var(--color-text);
-      max-width: 22ch;
+      max-width: 20ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .slide-body {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--color-body);
+      max-width: 34rem;
+      margin-bottom: 2rem;
+    }
+
+    /* ── Logo pills ── */
+    .slide-logos-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .slide-logo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px 5px 6px;
+      border: 1px solid var(--color-divider);
+      border-radius: 100px;
+      background: var(--color-surface);
+      text-decoration: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .slide-logo-pill:hover { border-color: var(--color-muted); }
+
+    .slide-logo-pill img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .slide-logo-pill-name {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+
+    /* ── Slide images ── */
+    .slide-img {
+      max-width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+    }
+
+    /* ── Slide 1 timeline ── */
+    .tl-layout {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .tl-arrow {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      padding-top: 1px;
+      color: var(--color-muted);
+      will-change: opacity, transform;
+    }
+    .tl-arrow--left  { margin-right: 2rem; }
+    .tl-arrow--right { margin-left: 2rem; }
+
+    @keyframes tl-nudge-left  { 0%,100%{transform:translateX(0)} 45%{transform:translateX(-6px)} }
+    @keyframes tl-nudge-right { 0%,100%{transform:translateX(0)} 45%{transform:translateX( 6px)} }
+    .tl-arrow--left.tl-nudge  { animation: tl-nudge-left  2s ease-in-out 0.4s infinite; }
+    .tl-arrow--right.tl-nudge { animation: tl-nudge-right 2s ease-in-out 0.4s infinite; }
+
+    .tl-phase { flex: 1; min-width: 0; }
+    .tl-phase--pre  { padding-right: 2.5rem; }
+    .tl-phase--post { padding-left: 2.5rem; }
+
+    .tl-vdivider {
+      flex-shrink: 0;
+      width: 1px;
+      align-self: stretch;
+      background: var(--color-divider);
+      opacity: 0;
+      will-change: opacity;
+    }
+
+    .tl-phase-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--label-color);
+      margin-bottom: 1.5rem;
+      will-change: opacity, transform;
+    }
+
+    .tl-logos {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
       margin-bottom: 1.75rem;
     }
 
-    .sbaq-hero p {
+    .tl-logo-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      will-change: opacity, transform;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    .tl-logo-item:hover { opacity: 0.7; }
+
+    .tl-logo-badge {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .tl-logo-badge img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .tl-logo-name {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-dim);
+      text-align: center;
+    }
+
+    .tl-desc { display: flex; flex-direction: column; gap: 0.5rem; }
+    .tl-desc-line {
       font-family: var(--font-sans);
       font-weight: 300;
-      font-size: 15px;
-      line-height: 1.75;
+      font-size: 14px;
+      line-height: 1.55;
       color: var(--color-text);
-      max-width: 42rem;
-      margin-bottom: 1rem;
+      will-change: opacity, transform;
     }
 
-    .sbaq-hero p:last-of-type { margin-bottom: 0; }
-
-    /* Animate each child in document order */
-    .sbaq-hero-inner > * {
-      opacity: 0;
-      animation: sbaq-up 0.6s ease forwards;
-    }
-
-    .sbaq-hero-inner > *:nth-child(1) { animation-delay: 0.1s; }
-    .sbaq-hero-inner > *:nth-child(2) { animation-delay: 0.28s; }
-    .sbaq-hero-inner > *:nth-child(3) { animation-delay: 0.46s; }
-    .sbaq-hero-inner > *:nth-child(4) { animation-delay: 0.62s; }
-
-    @keyframes sbaq-up {
-      from { opacity: 0; transform: translateY(18px); }
-      to   { opacity: 1; transform: none; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .sbaq-hero-inner > * { opacity: 1; animation: none; }
-    }
-
-    /* ── Cards section: scrolls up over sticky hero ── */
+    /* ── Cards section: scrolls over sticky slides ── */
     .sbaq-content {
       position: relative;
       z-index: 10;
@@ -119,52 +323,32 @@
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
     }
+    html[data-theme="dark"] .sbaq-content { background: rgba(19, 19, 22, 0.80); }
 
     .sbaq-wrap {
       max-width: 1100px;
       margin: 0 auto;
       padding-inline: 52px;
     }
+    @media (max-width: 768px) { .sbaq-wrap { padding-inline: 20px; } }
 
-    @media (max-width: 768px) {
-      .sbaq-wrap { padding-inline: 20px; }
-    }
-
-    /* ── Cards grid ── */
     .sbaq-cards {
       padding: 3.5rem 0;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 2.5rem;
     }
-
-    @media (max-width: 52rem) {
-      .sbaq-cards { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 52rem) { .sbaq-cards { grid-template-columns: 1fr; } }
 
     .sbaq-card { display: flex; flex-direction: column; gap: 1rem; }
 
-    /* AminoChain: full natural proportions, no crop, no background */
-    .sbaq-thumb {
-      border-radius: 10px;
-      overflow: hidden;
-    }
+    .sbaq-thumb { border-radius: 10px; overflow: hidden; }
+    .sbaq-thumb video { width: 100%; height: auto; object-fit: initial; display: block; }
 
-    .sbaq-thumb video {
-      width: 100%;
-      height: auto;
-      object-fit: initial;
-      display: block;
-    }
-
-    /* Symmetry: exact homepage company-thumb-wrap--lottie treatment */
     .sbaq-lottie-outer {
       filter: drop-shadow(0px 10px 24px rgba(0,0,0,.28)) drop-shadow(0px 2px 6px rgba(0,0,0,.14));
     }
-
-    .sbaq-lottie-outer dotlottie-player {
-      background: transparent !important;
-    }
+    .sbaq-lottie-outer dotlottie-player { background: transparent !important; }
 
     .sbaq-category {
       font-family: var(--font-mono);
@@ -204,7 +388,6 @@
       transition: color 0.15s ease;
       margin-top: auto;
     }
-
     .sbaq-link:hover { color: var(--color-text); }
     .sbaq-link svg { width: 12px; height: 12px; flex-shrink: 0; }
 
@@ -217,37 +400,68 @@
       justify-content: space-between;
       gap: 1rem;
     }
-
     .sbaq-footer-label {
       font-family: var(--font-mono);
       font-size: 11px;
       letter-spacing: 0.06em;
       color: var(--color-muted);
     }
+    .sbaq-footer-icons { display: flex; align-items: center; gap: 16px; }
 
-    .sbaq-footer-icons {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    /* ── Scroll reveal for cards ── */
+    /* ── Card scroll reveal ── */
     .reveal {
       opacity: 0;
       transform: translateY(20px);
       transition: opacity 0.55s ease, transform 0.55s ease;
     }
-
     .reveal.in { opacity: 1; transform: none; }
-
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ── Mobile: stack slides vertically ── */
+    @media (max-width: 768px) {
+      .sbaq-hero-track { height: auto; }
+      .sbaq-hero { position: relative; top: 0; height: auto; overflow: visible; }
+      .slides-rail { display: block; transform: none !important; }
+      .slide { width: 100%; min-width: 0; height: auto; padding-bottom: 3rem; }
+      .slide-split { grid-template-columns: 1fr; }
+      .slide-split--flip .slide-col-text { order: 0; }
+      .slide-split--flip .slide-col-visual { order: 0; }
+      .slide-col-text {
+        padding: 2rem 20px 1.5rem 20px;
+      }
+      .slide-col-visual {
+        min-height: 220px;
+        padding: 0 20px 2rem;
+        justify-content: flex-start;
+      }
+      .slide-img { max-height: 220px; border-radius: 8px; }
+      .slide-full { padding-inline: 20px; }
+      .slide-progress, .slide-counter { display: none; }
+
+      .tl-layout {
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+      }
+      .tl-arrow--left, .tl-arrow--right { margin: 0; }
+      .tl-arrow--left svg  { transform: rotate(90deg); }
+      .tl-arrow--right svg { transform: rotate(90deg); }
+      .tl-phase--pre  { padding-right: 0; width: 100%; }
+      .tl-phase--post { padding-left: 0;  width: 100%; }
+      .tl-vdivider { width: 100%; height: 1px; align-self: auto; }
+
+      @keyframes tl-nudge-up   { 0%,100%{transform:translateY(0)} 45%{transform:translateY(-6px)} }
+      @keyframes tl-nudge-down { 0%,100%{transform:translateY(0)} 45%{transform:translateY( 6px)} }
+      .tl-arrow--left.tl-nudge  { animation: tl-nudge-up   2s ease-in-out 0.4s infinite; }
+      .tl-arrow--right.tl-nudge { animation: tl-nudge-down 2s ease-in-out 0.4s infinite; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ── Nav: appears immediately, sticks to top ── -->
+  <!-- ── Nav ── -->
   <div class="sbaq-nav">
     <div class="page case-page">
       <section class="hero hero--collapsed">
@@ -271,23 +485,151 @@
     </div>
   </div>
 
-  <!-- ── Hero: full viewport, sticky — cards scroll over it ── -->
-  <div class="sbaq-hero">
-    <div class="sbaq-hero-inner">
-      <p class="sbaq-label">Portfolio Review — SandboxAQ</p>
-      <h1>Human-in-the-loop is an expectation, not a fallback</h1>
-      <p>When it comes to AI, human-in-the-loop is how models get better, not just how they stay safe. Every correction a domain expert makes is a training signal. Every decision a researcher overrides becomes a constraint that sharpens the next output. The products that win in high-stakes domains are the ones that put people in the right place within the process, turning their judgment into higher-quality data, stronger models, and outputs worth trusting.</p>
-      <p>I design and build 0-to-1 products at that intersection: complex systems where AI does the heavy computation and people bring the judgment that data alone can't provide. The two case studies below show that work.</p>
+  <!-- ── Slides track ── -->
+  <div class="sbaq-hero-track" id="hero-track">
+    <div class="sbaq-hero">
+
+      <!-- Progress dots -->
+      <div class="slide-progress" aria-hidden="true">
+        <span class="slide-dot active" id="dot-0"></span>
+        <span class="slide-dot" id="dot-1"></span>
+        <span class="slide-dot" id="dot-2"></span>
+      </div>
+
+      <!-- Slide counter -->
+      <div class="slide-counter" id="slide-counter" aria-hidden="true">01 / 03</div>
+
+      <!-- Rail -->
+      <div class="slides-rail" id="slides-rail">
+
+        <!-- ── Slide 1: The comparison ── -->
+        <div class="slide">
+          <div class="slide-full">
+            <p class="sbaq-label">Portfolio Review — SandboxAQ</p>
+            <div class="tl-layout" id="tl-layout">
+
+              <div class="tl-arrow tl-arrow--left" id="tl-arrow-l" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 12H5M5 12L12 19M5 12L12 5"/>
+                </svg>
+              </div>
+
+              <div class="tl-phase tl-phase--pre">
+                <p class="tl-phase-label" id="tl-label-pre">Pre-startup</p>
+                <div class="tl-logos">
+                  <a class="tl-logo-item" data-logo="pre-0" href="/spotify">
+                    <div class="tl-logo-badge"><img src="assets/08_SSH/Spotify_icon 1.svg" alt="Spotify"></div>
+                    <span class="tl-logo-name">Spotify</span>
+                  </a>
+                  <a class="tl-logo-item" data-logo="pre-1" href="/disneyplus">
+                    <div class="tl-logo-badge"><img src="assets/08_SSH/Disney+_logo 1.svg" alt="Disney+"></div>
+                    <span class="tl-logo-name">Disney+</span>
+                  </a>
+                  <a class="tl-logo-item" data-logo="pre-2" href="/roku">
+                    <div class="tl-logo-badge"><img src="assets/03_Roku/Roku_logo.svg" alt="Roku"></div>
+                    <span class="tl-logo-name">Roku</span>
+                  </a>
+                </div>
+                <div class="tl-desc">
+                  <p class="tl-desc-line" data-desc-pre="0">Product market fit</p>
+                  <p class="tl-desc-line" data-desc-pre="1">Quantitative and qualitative data</p>
+                  <p class="tl-desc-line" data-desc-pre="2">Clear KPIs that overlap user and business goals</p>
+                </div>
+              </div>
+
+              <div class="tl-vdivider" id="tl-vdivider" aria-hidden="true"></div>
+
+              <div class="tl-phase tl-phase--post">
+                <p class="tl-phase-label" id="tl-label-post">Post-startup</p>
+                <div class="tl-logos">
+                  <a class="tl-logo-item" data-logo="post-0" href="/aminochain">
+                    <div class="tl-logo-badge"><img src="assets/08_SSH/AminoChain Logo.svg" alt="AminoChain"></div>
+                    <span class="tl-logo-name">AminoChain</span>
+                  </a>
+                  <a class="tl-logo-item" data-logo="post-1" href="/symmetry">
+                    <div class="tl-logo-badge"><img src="assets/08_SSH/Symmetry Icon.svg" alt="Symmetry"></div>
+                    <span class="tl-logo-name">Symmetry</span>
+                  </a>
+                </div>
+                <div class="tl-desc">
+                  <p class="tl-desc-line" data-desc-post="0">Pre-product market fit</p>
+                  <p class="tl-desc-line" data-desc-post="1">Some data (if lucky)</p>
+                  <p class="tl-desc-line" data-desc-post="2">KPIs align with business needs to a specific benchmark</p>
+                </div>
+              </div>
+
+              <div class="tl-arrow tl-arrow--right" id="tl-arrow-r" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12H19M19 12L12 5M19 12L12 19"/>
+                </svg>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Slide 2: Pre-startup / Spotify work ── -->
+        <div class="slide">
+          <div class="slide-split">
+            <div class="slide-col-text">
+              <p class="slide-label">Pre-startup — Consumer at scale</p>
+              <h2 class="slide-headline">At scale, every edge case is someone's primary use case</h2>
+              <p class="slide-body">At Spotify, Disney+, and Roku I designed features shipped to hundreds of millions. Decisions were data-dense, KPIs were shared between user and business goals, and product-market fit was a solved problem — the challenge was always precision.</p>
+              <div class="slide-logos-row">
+                <a class="slide-logo-pill" href="/spotify">
+                  <img src="assets/08_SSH/Spotify_icon 1.svg" alt="Spotify">
+                  <span class="slide-logo-pill-name">Spotify</span>
+                </a>
+                <a class="slide-logo-pill" href="/disneyplus">
+                  <img src="assets/08_SSH/Disney+_logo 1.svg" alt="Disney+">
+                  <span class="slide-logo-pill-name">Disney+</span>
+                </a>
+                <a class="slide-logo-pill" href="/roku">
+                  <img src="assets/03_Roku/Roku_logo.svg" alt="Roku">
+                  <span class="slide-logo-pill-name">Roku</span>
+                </a>
+              </div>
+            </div>
+            <div class="slide-col-visual">
+              <img src="assets/05_Spotify/Variations.png" alt="Spotify design work — variations" class="slide-img" loading="lazy">
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Slide 3: Post-startup work ── -->
+        <div class="slide">
+          <div class="slide-split slide-split--flip">
+            <div class="slide-col-visual">
+              <img src="assets/00_Thumbnails/AminoChain_DonorPortal.png" alt="AminoChain Donor Portal" class="slide-img" loading="lazy">
+            </div>
+            <div class="slide-col-text">
+              <p class="slide-label">Post-startup — 0 to 1</p>
+              <h2 class="slide-headline">Building in domains where the problem isn't fully defined yet</h2>
+              <p class="slide-body">At AminoChain and Symmetry I joined as founding designer before product-market fit. I defined the product direction, design system, and shipped across web, mobile, and clinical workflows — from zero to a platform with 500K+ biosamples.</p>
+              <div class="slide-logos-row">
+                <a class="slide-logo-pill" href="/aminochain">
+                  <img src="assets/08_SSH/AminoChain Logo.svg" alt="AminoChain">
+                  <span class="slide-logo-pill-name">AminoChain</span>
+                </a>
+                <a class="slide-logo-pill" href="/symmetry">
+                  <img src="assets/08_SSH/Symmetry Icon.svg" alt="Symmetry">
+                  <span class="slide-logo-pill-name">Symmetry</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </div>
   </div>
 
-  <!-- ── Cards: scroll up over hero ── -->
+  <!-- ── Case study cards: scroll over slides ── -->
   <div class="sbaq-content">
     <div class="sbaq-wrap">
 
       <div class="sbaq-cards">
 
-        <!-- AminoChain -->
         <div class="sbaq-card reveal" id="amino-card">
           <div class="sbaq-thumb">
             <video id="amino-video" muted loop playsinline>
@@ -305,8 +647,7 @@
           </a>
         </div>
 
-        <!-- Symmetry -->
-        <div class="sbaq-card reveal" id="sym-card" style="transition-delay: 3s;">
+        <div class="sbaq-card reveal" id="sym-card" style="transition-delay: 0.15s;">
           <div class="sbaq-lottie-outer">
             <div class="company-thumb">
               <dotlottie-player
@@ -329,7 +670,6 @@
 
       </div>
 
-      <!-- Footer -->
       <footer class="sbaq-footer">
         <span class="sbaq-footer-label">Prepared for SandboxAQ · October 2026</span>
         <div class="sbaq-footer-icons">
@@ -346,71 +686,200 @@
   </div>
 
   <script>
-    /* ── Scroll reveal (cards only) ── */
+    /* ═══════════════════════════════════════════
+       HORIZONTAL SCROLL-DRIVEN SLIDES
+    ═══════════════════════════════════════════ */
     (function () {
+      var NAV_H      = 88;
+      var NUM_SLIDES = 3;
+      var track  = document.getElementById('hero-track');
+      var rail   = document.getElementById('slides-rail');
+      var counter = document.getElementById('slide-counter');
+      var dots    = [
+        document.getElementById('dot-0'),
+        document.getElementById('dot-1'),
+        document.getElementById('dot-2')
+      ];
+      if (!track || !rail) return;
+
+      var isMobile = window.matchMedia('(max-width: 768px)').matches;
+      if (isMobile) return; /* mobile stacks vertically — no JS needed */
+
       var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced) return;
-      var obs = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
-      document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+
+      function ease(t) { return t < 0.5 ? 2*t*t : -1 + (4 - 2*t)*t; }
+
+      /* ── Slide 1 timeline schedule ── */
+      function applyLinear(el, prog, start, end, fromX, fromY) {
+        var t = Math.max(0, Math.min(1, (prog - start) / (end - start)));
+        var e = ease(t);
+        el.style.opacity  = e;
+        el.style.transform = 'translateX(' + (fromX*(1-e)) + 'px) translateY(' + (fromY*(1-e)) + 'px)';
+      }
+
+      function buildSchedule() {
+        var items = [];
+        function add(el, s, e, fx, fy) { if (el) items.push({el:el,s:s,e:e,fx:fx||0,fy:fy||0}); }
+        add(document.getElementById('tl-label-pre'),  0.02, 0.14, 0, 12);
+        add(document.getElementById('tl-label-post'), 0.02, 0.14, 0, 12);
+        add(document.getElementById('tl-vdivider'),   0.08, 0.18, 0,  0);
+        add(document.getElementById('tl-arrow-l'),    0.10, 0.22, -24, 0);
+        add(document.getElementById('tl-arrow-r'),    0.10, 0.22,  24, 0);
+        var preLogos  = document.querySelectorAll('[data-logo^="pre-"]');
+        var postLogos = document.querySelectorAll('[data-logo^="post-"]');
+        var n = Math.max(preLogos.length, postLogos.length);
+        for (var i = 0; i < n; i++) {
+          var ls = 0.26 + i*0.08, le = ls + 0.10;
+          if (preLogos[i])  add(preLogos[i],  ls, le, 0, 10);
+          if (postLogos[i]) add(postLogos[i], ls, le, 0, 10);
+        }
+        var preLines  = document.querySelectorAll('[data-desc-pre]');
+        var postLines = document.querySelectorAll('[data-desc-post]');
+        var m = Math.max(preLines.length, postLines.length);
+        for (var j = 0; j < m; j++) {
+          var ds = 0.54 + j*0.09, de = ds + 0.10;
+          if (preLines[j])  add(preLines[j],  ds, de, 0, 8);
+          if (postLines[j]) add(postLines[j], ds, de, 0, 8);
+        }
+        return items;
+      }
+
+      var schedule = buildSchedule();
+      var arrowsNudged = true; /* arrows get nudge on init */
+      var activeDot = 0;
+
+      /* ── Handle reduced-motion: show everything immediately ── */
+      if (reduced) {
+        schedule.forEach(function(item) { item.el.style.opacity = 1; item.el.style.transform = 'none'; });
+        var al = document.getElementById('tl-arrow-l'), ar = document.getElementById('tl-arrow-r');
+        if (al) al.classList.add('tl-nudge');
+        if (ar) ar.classList.add('tl-nudge');
+        return;
+      }
+
+      /* ── Phase labels, divider, arrows start visible; logos/lines reveal on scroll ── */
+      schedule.forEach(function(item) {
+        item.el.style.opacity  = 0;
+        item.el.style.transform = 'translateX(' + item.fx + 'px) translateY(' + item.fy + 'px)';
+      });
+
+      /* tl=0.18 at rest → labels + divider + arrows fully visible, logos/lines hidden */
+      var al0 = document.getElementById('tl-arrow-l'), ar0 = document.getElementById('tl-arrow-r');
+      if (al0) al0.classList.add('tl-nudge');
+      if (ar0) ar0.classList.add('tl-nudge');
+
+      var ticking = false;
+      function update() {
+        ticking = false;
+        var rect         = track.getBoundingClientRect();
+        var viewH        = window.innerHeight - NAV_H;
+        var scrollable   = track.offsetHeight - viewH;
+        var scrolled     = -(rect.top - NAV_H);
+        var progress     = Math.max(0, Math.min(1, scrolled / scrollable));
+
+        /* Slide position */
+        var slideF = progress * (NUM_SLIDES - 1); /* 0 – 2 */
+        rail.style.transform = 'translateX(' + (-slideF * window.innerWidth) + 'px)';
+
+        /* Update dots and counter */
+        var nearest = Math.round(slideF);
+        if (nearest !== activeDot) {
+          activeDot = nearest;
+          dots.forEach(function(d, i) { d.classList.toggle('active', i === activeDot); });
+          if (counter) counter.textContent = '0' + (activeDot + 1) + ' / 0' + NUM_SLIDES;
+        }
+
+        /* Slide 1 timeline: clamp min at 0.18 so structural elements start visible */
+        var tl = Math.min(1, Math.max(0.18, slideF / 0.65));
+        schedule.forEach(function(item) { applyLinear(item.el, tl, item.s, item.e, item.fx, item.fy); });
+      }
+
+      window.addEventListener('scroll', function() {
+        if (!ticking) { requestAnimationFrame(update); ticking = true; }
+      }, { passive: true });
+
+      update();
     })();
 
-    /* ── AminoChain video: play once after reveal, then hover-only ── */
+    /* ═══════════════════════════════════════════
+       CARD SCROLL REVEAL
+    ═══════════════════════════════════════════ */
+    (function () {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
+      document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+    })();
+
+    /* ═══════════════════════════════════════════
+       AMINOCHAIN VIDEO
+    ═══════════════════════════════════════════ */
     (function () {
       var card  = document.getElementById('amino-card');
       var video = document.getElementById('amino-video');
       if (!card || !video) return;
-
       function attachHover() {
-        card.addEventListener('mouseenter', function () { video.currentTime = 0; video.play(); });
-        card.addEventListener('mouseleave', function () { video.pause(); video.currentTime = 0; });
+        card.addEventListener('mouseenter', function() { video.currentTime = 0; video.play(); });
+        card.addEventListener('mouseleave', function() { video.pause(); video.currentTime = 0; });
       }
-
       card.addEventListener('transitionend', function onReveal(e) {
         if (e.propertyName !== 'opacity') return;
         card.removeEventListener('transitionend', onReveal);
         video.currentTime = 0;
         video.play();
-        video.addEventListener('ended', function () {
-          video.pause();
-          video.currentTime = 0;
-          attachHover();
-        }, { once: true });
+        video.addEventListener('ended', function() { video.pause(); video.currentTime = 0; attachHover(); }, { once: true });
       });
     })();
 
-    /* ── Symmetry Lottie: play once after reveal, then hover-only ── */
+    /* ═══════════════════════════════════════════
+       SYMMETRY LOTTIE
+    ═══════════════════════════════════════════ */
     (function () {
       var card   = document.getElementById('sym-card');
       var player = document.getElementById('sym-lottie');
       if (!card || !player) return;
-
-      function ready(fn) {
-        if (player.getLottie && player.getLottie()) { fn(); }
-        else { player.addEventListener('ready', fn, { once: true }); }
-      }
-
+      function ready(fn) { if (player.getLottie && player.getLottie()) { fn(); } else { player.addEventListener('ready', fn, { once: true }); } }
       function attachHover() {
-        card.addEventListener('mouseenter', function () { player.seek(0); player.play(); });
-        card.addEventListener('mouseleave', function () { player.stop(); });
+        card.addEventListener('mouseenter', function() { player.seek(0); player.play(); });
+        card.addEventListener('mouseleave', function() { player.stop(); });
       }
-
-      ready(function () {
+      ready(function() {
         player.stop();
         card.addEventListener('transitionend', function onReveal(e) {
           if (e.propertyName !== 'opacity') return;
           card.removeEventListener('transitionend', onReveal);
-          player.seek(0);
-          player.play();
-          player.addEventListener('complete', function () {
-            player.stop();
-            attachHover();
-          }, { once: true });
+          player.seek(0); player.play();
+          player.addEventListener('complete', function() { player.stop(); attachHover(); }, { once: true });
         });
       });
+    })();
+  </script>
+
+  <script>
+    /* ── Theme toggle ── */
+    (function () {
+      var STORAGE_KEY = 'gc-theme';
+      var html = document.documentElement;
+      var saved = localStorage.getItem(STORAGE_KEY) || 'light';
+      html.setAttribute('data-theme', saved);
+      function moonSVG() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'; }
+      function sunSVG()  { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'; }
+      var actions = document.querySelector('.hero-actions');
+      if (actions) {
+        var btn = document.createElement('button');
+        btn.className = 'theme-toggle';
+        btn.innerHTML = saved === 'dark' ? sunSVG() : moonSVG();
+        btn.setAttribute('aria-label', saved === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+        btn.addEventListener('click', function() {
+          var t = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          html.setAttribute('data-theme', t);
+          localStorage.setItem(STORAGE_KEY, t);
+          btn.innerHTML = t === 'dark' ? sunSVG() : moonSVG();
+          btn.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+        });
+        actions.insertBefore(btn, actions.firstChild);
+      }
     })();
   </script>
 

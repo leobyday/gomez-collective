@@ -28,8 +28,8 @@ html { font-size: 15px; }
 :root {
   --color-bg:         #ecf1f3;
   --color-surface:    #ffffff;
-  --color-gold:       #af9315;
-  --color-olive:      #847e65;
+  --color-gold:       #5b7d90;
+  --color-olive:      #5b7d90;
   --color-text:       #3d3838;
   --color-muted:      #979797;
   --color-body:       #706b6b;
@@ -94,8 +94,8 @@ html[data-theme="dark"] .phone-only-img {
 html[data-theme="dark"] {
   --color-bg:         #161618;
   --color-surface:    #222226;
-  --color-gold:       #c9a940;
-  --color-olive:      #b5ac90;
+  --color-gold:       #88b0c5;
+  --color-olive:      #88b0c5;
   --color-text:       #f0efec;
   --color-muted:      #bdbcba;
   --color-body:       #c0bfbe;

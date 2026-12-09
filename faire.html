@@ -34,7 +34,7 @@
     </div>
   </div>
 
-  <div class="pres-counter" id="slideCounter">1 / 9</div>
+  <div class="pres-counter" id="slideCounter">1 / 8</div>
 
   <div class="slides-wrap" id="slidesWrap">
 
@@ -64,12 +64,31 @@
           </div>
           <div class="about-stat">
             <span class="about-stat-num">7</span>
-            <span class="about-stat-label">Platforms: Web, Mobile, TV, Wearables, Desktop, Car, Extensions</span>
+            <span class="about-stat-label">Platforms</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-num">3</span>
+            <span class="about-stat-label">Countries lived in</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-num about-stat-num--sm">Closter, NJ</span>
+            <span class="about-stat-label">Current location</span>
+          </div>
+          <div class="about-stat">
+            <span class="about-stat-num about-stat-num--italic">Most NYC thing</span>
+            <span class="about-stat-label">Babysat for a lead actor in Friends</span>
           </div>
         </div>
-        <div class="about-bio">
-          <p>AI Designer and Founder with experience across biotech, streaming, and consumer marketplaces. I design systems end-to-end, from research and service design to prototypes in code, and I ship.</p>
-          <p>I've built products that connect underserved users to better infrastructure, and scaled Disney+ and Roku across 60+ international markets. I understand both sides of a marketplace, work best at the intersection of AI and data-dense product experiences, and know what it takes to expand globally in ways that account for how different markets actually operate.</p>
+        <div class="about-gallery">
+          <div class="about-photo-card">
+            <img src="assets/Faire/Soup.jpg" alt="">
+          </div>
+          <div class="about-photo-card">
+            <img src="assets/Faire/Basketball.jpg" alt="">
+          </div>
+          <div class="about-photo-card">
+            <img src="assets/Faire/UGC.jpg" alt="">
+          </div>
         </div>
       </div>
     </section>
@@ -82,7 +101,7 @@
 
           <div class="work-card">
             <div class="work-thumb-wrap">
-              <div class="work-shadow"></div>
+              <div class="work-shadow work-shadow--tight"></div>
               <div class="work-thumb work-thumb--natural">
                 <video autoplay muted loop playsinline>
                   <source src="assets/00_Thumbnails/Demo_video.mp4" type="video/mp4">
@@ -112,94 +131,87 @@
       </div>
     </section>
 
-    <!-- Slide 4 — Why these two -->
+    <!-- Slide 4 — AminoChain deep dive -->
     <section class="slide" data-slide="4">
-      <div class="slide-inner">
-        <h2 class="s-title">Why these two companies</h2>
-        <div class="why-grid">
-          <div class="why-col">
-            <a href="aminochain.html" class="why-company">AminoChain</a>
-            <p class="why-tag">Breadth in a niche space</p>
-            <p class="why-body">A very niche, pre-product market fit market: biomedical specimen procurement, where the work was defining the entire problem space from scratch: web, mobile, clinical workflows, service design, and data architecture.</p>
-            <a href="aminochain.html" class="why-see-more">See more ↗</a>
-          </div>
-          <div class="why-rule why-reveal"></div>
-          <div class="why-col why-reveal">
-            <a href="roku.html" class="why-company">Roku</a>
-            <p class="why-tag">Depth + Experimentation</p>
-            <p class="why-body">A popular, well-understood problem space, content discovery on TV, where the work is about rigorous A/B experimentation, scalable systems, and incremental improvement across millions of users.</p>
-            <a href="roku.html" class="why-see-more">See more ↗</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Slide 5 — AminoChain deep dive -->
-    <section class="slide" data-slide="5">
       <div class="slide-inner slide-inner--wide">
         <a href="aminochain.html" class="s-eyebrow">AminoChain</a>
-        <div class="deepdive-grid">
+
+        <!-- Shared visual area — SVG appears here on column hover -->
+        <div class="deepdive-visuals" id="aminoVisuals">
+          <div class="deepdive-visual-shared">
+            <svg viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="22" cy="25" r="14" stroke="#5b7d90" stroke-width="1.5"/>
+              <text x="22" y="29" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#5b7d90">B2B</text>
+              <line class="aminochain-line aminochain-line--l" x1="38" y1="25" x2="78" y2="25" stroke="#b8b7b7" stroke-width="1"/>
+              <rect x="78" y="17" width="44" height="16" rx="3" stroke="#5b7d90" stroke-width="1.5"/>
+              <text x="100" y="29" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#5b7d90">Marketplace</text>
+              <line class="aminochain-line aminochain-line--r" x1="122" y1="25" x2="162" y2="25" stroke="#b8b7b7" stroke-width="1"/>
+              <circle cx="178" cy="25" r="14" stroke="#5b7d90" stroke-width="1.5"/>
+              <text x="178" y="29" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#5b7d90">Donor</text>
+            </svg>
+          </div>
+          <div class="deepdive-visual-shared">
+            <svg viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="16" y1="25" x2="184" y2="25" stroke="#b8b7b7" stroke-width="1"/>
+              <circle cx="16" cy="25" r="5" fill="#5b7d90"/>
+              <circle cx="100" cy="25" r="5" fill="#5b7d90"/>
+              <circle cx="184" cy="25" r="5" fill="#5b7d90"/>
+              <text x="16" y="42" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#706b6b">Web→Native</text>
+              <text x="100" y="42" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#706b6b">Brand Agency</text>
+              <text x="184" y="42" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#706b6b">Data Schema</text>
+              <text x="16" y="14" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#b8b7b7">01</text>
+              <text x="100" y="14" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#b8b7b7">02</text>
+              <text x="184" y="14" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#b8b7b7">03</text>
+            </svg>
+          </div>
+          <div class="deepdive-visual-shared">
+            <svg viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="9" width="84" height="32" rx="4" stroke="#5b7d90" stroke-width="1.5"/>
+              <text x="46" y="24" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#5b7d90">Web2</text>
+              <text x="46" y="36" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#706b6b">ship first</text>
+              <text x="100" y="31" text-anchor="middle" font-family="Jost,sans-serif" font-size="16" fill="#b8b7b7">→</text>
+              <rect x="112" y="9" width="84" height="32" rx="4" stroke="#5b7d90" stroke-width="1.5" stroke-dasharray="5,3"/>
+              <text x="154" y="24" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#5b7d90">Web3</text>
+              <text x="154" y="36" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#706b6b">infrastructure</text>
+            </svg>
+          </div>
+          <div class="deepdive-visual-shared">
+            <svg viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <text x="60" y="38" text-anchor="middle" font-family="'Sorts Mill Goudy',Georgia,serif" font-size="28" fill="#5b7d90">50+</text>
+              <text x="60" y="49" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#706b6b">providers onboarded</text>
+              <line x1="106" y1="10" x2="106" y2="48" stroke="#b8b7b7" stroke-width="1"/>
+              <text x="155" y="34" text-anchor="middle" font-family="'Sorts Mill Goudy',Georgia,serif" font-size="18" fill="#5b7d90">500K+</text>
+              <text x="155" y="49" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#706b6b">biosamples in marketplace</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="deepdive-grid" id="aminoGrid">
 
           <div class="deepdive-cell">
-            <div class="deepdive-visual">
-              <svg viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="22" cy="25" r="14" stroke="#847e65" stroke-width="1.5"/>
-                <text x="22" y="29" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#847e65">B2B</text>
-                <line x1="38" y1="25" x2="78" y2="25" stroke="#b8b7b7" stroke-width="1" stroke-dasharray="4,3"/>
-                <rect x="78" y="17" width="44" height="16" rx="3" stroke="#847e65" stroke-width="1.5"/>
-                <text x="100" y="29" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#847e65">Marketplace</text>
-                <line x1="122" y1="25" x2="162" y2="25" stroke="#b8b7b7" stroke-width="1" stroke-dasharray="4,3"/>
-                <circle cx="178" cy="25" r="14" stroke="#847e65" stroke-width="1.5"/>
-                <text x="178" y="29" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#847e65">Donor</text>
-              </svg>
-            </div>
-            <p class="deepdive-label">Business & user needs</p>
-            <p class="deepdive-body">B2B biomedical marketplace with two distinct users: researchers who needed to find and procure specimens at scale, and donors who needed to trust the process enough to participate. The business needed both sides to work simultaneously to have a marketplace at all. Joined as employee #3 with no design process, no brand, and an engineering prototype.</p>
+            <p class="deepdive-num">1</p>
+            <p class="deepdive-label">Marketplace meets Consumer Portal</p>
+            <p class="deepdive-body">Pre-Series A, AminoChain needed to prove marketplace viability, onboarding enough providers to reach critical supply, and enough researchers to demonstrate demand. The metrics that mattered: number of providers onboarded, samples in the marketplace, and inquiry volume. Design had to move fast enough to support fundraising while building something extensible enough to scale.</p>
           </div>
 
           <div class="deepdive-cell cell-hidden">
-            <div class="deepdive-visual">
-              <svg viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <line x1="16" y1="25" x2="184" y2="25" stroke="#b8b7b7" stroke-width="1"/>
-                <circle cx="16" cy="25" r="5" fill="#847e65"/>
-                <circle cx="100" cy="25" r="5" fill="#847e65"/>
-                <circle cx="184" cy="25" r="5" fill="#847e65"/>
-                <text x="16" y="42" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#706b6b">Web→Native</text>
-                <text x="100" y="42" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#706b6b">Brand Agency</text>
-                <text x="184" y="42" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#706b6b">Data Schema</text>
-                <text x="16" y="14" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#b8b7b7">01</text>
-                <text x="100" y="14" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#b8b7b7">02</text>
-                <text x="184" y="14" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#b8b7b7">03</text>
-              </svg>
-            </div>
-            <p class="deepdive-label">Collaboration & key decisions</p>
+            <p class="deepdive-num">2</p>
+            <p class="deepdive-label">Design as Founding Pillar of a Niche product</p>
             <p class="deepdive-body">Worked directly with CEO, CTO, and a small engineering team. Key decisions: web-to-native pivot driven by privacy constraints identified with engineering, hiring and directing an external agency for brand, defining data schemas for specimen types in collaboration with engineering rather than letting it be a pure backend decision.</p>
           </div>
 
           <div class="deepdive-cell cell-hidden">
-            <div class="deepdive-visual">
-              <svg viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="4" y="9" width="84" height="32" rx="4" stroke="#847e65" stroke-width="1.5"/>
-                <text x="46" y="29" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#847e65">Clinical · Precise</text>
-                <text x="100" y="31" text-anchor="middle" font-family="Jost,sans-serif" font-size="16" fill="#b8b7b7">↔</text>
-                <rect x="112" y="9" width="84" height="32" rx="4" stroke="#847e65" stroke-width="1.5" stroke-dasharray="5,3"/>
-                <text x="154" y="29" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#847e65">Warm · Human</text>
-              </svg>
+            <p class="deepdive-num">3</p>
+            <p class="deepdive-label">Web3 Meets Web2</p>
+            <div class="deepdive-body">
+              <p>We shipped web2 first — testing core workflows and validating user behavior before committing to the blockchain infrastructure layer. This let us move fast for Series A without waiting for the more complex technical architecture to be complete.</p>
+              <p>The hardest ongoing tension was designing one brand system for two emotionally opposite contexts — clinical precision for researchers, warmth and trust for donors. Every shared component had to work in both worlds.</p>
+              <p>On data surfaces, we had to decide how much uncertainty to show researchers making real procurement decisions. Projecting false confidence risked bad decisions; showing too much uncertainty stalled them. Finding that line was a recurring design call.</p>
             </div>
-            <p class="deepdive-label">Trade-offs</p>
-            <p class="deepdive-body">Two user bases with opposite emotional contexts: clinical and precise for B2B, warm and human for donors, on one brand system. The tension between moving fast for Series A and building something extensible enough to scale to 50+ providers. Showing uncertainty in the AI-adjacent data surfaces versus projecting confidence.</p>
           </div>
 
           <div class="deepdive-cell cell-hidden">
-            <div class="deepdive-visual">
-              <svg viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <text x="60" y="38" text-anchor="middle" font-family="'Sorts Mill Goudy',Georgia,serif" font-size="28" fill="#847e65">50+</text>
-                <text x="60" y="49" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#706b6b">providers onboarded</text>
-                <line x1="106" y1="10" x2="106" y2="48" stroke="#b8b7b7" stroke-width="1"/>
-                <text x="155" y="34" text-anchor="middle" font-family="'Sorts Mill Goudy',Georgia,serif" font-size="18" fill="#847e65">500K+</text>
-                <text x="155" y="49" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#706b6b">biosamples in marketplace</text>
-              </svg>
-            </div>
+            <p class="deepdive-num">4</p>
             <p class="deepdive-label">Outcomes</p>
             <p class="deepdive-body">MVP-to-Alpha in 1 month, Beta in 2, GA before Series A. 50+ providers onboarded, 500K+ biosamples in the marketplace. Before: an engineering prototype with no structure. After: a full platform across the procurement dashboard, donor app, and design system.</p>
           </div>
@@ -208,8 +220,8 @@
       </div>
     </section>
 
-    <!-- Slide 6 — AminoChain process + UI choices -->
-    <section class="slide" data-slide="6">
+    <!-- Slide 5 — AminoChain process + UI choices -->
+    <section class="slide" data-slide="5">
       <div class="slide-inner slide-inner--wide">
         <p class="s-eyebrow">Process + UI choices</p>
         <div class="process-list">
@@ -217,24 +229,24 @@
           <div class="process-item">
             <p class="process-num">01</p>
             <div class="process-content">
-              <p class="process-head">Schema work preceded design work</p>
-              <p class="process-body">Show the data definition document alongside the specimen search UI. The information architecture, how biosamples were categorized, filtered, and surfaced, was co-designed with engineering, not inherited from the backend.</p>
+              <p class="process-head">Assess and become</p>
+              <p class="process-body">Launched Alpha in the first two weeks — not to ship, but to learn. Used early access with researchers and biobanks to immerse in their workflows, surface real problems, and identify opportunities that weren't visible from the brief. Research, stakeholder conversations, and direct observation ran in parallel with the product, not before it.</p>
             </div>
           </div>
 
           <div class="process-item">
             <p class="process-num">02</p>
             <div class="process-content">
-              <p class="process-head">Conditional module architecture</p>
-              <p class="process-body">The procurement dashboard was built on a conditional module system: different specimen types surface different data fields. Show how the dashboard adapts to complexity rather than defaulting to a fixed layout.</p>
+              <p class="process-head">Scale and iterate</p>
+              <p class="process-body">With user and leadership feedback in hand, reassessed the brand direction — bringing in an agency to refine the color system and messaging, then translating that into a design system that could support both B2B and donor experiences consistently. The system became the foundation everything else was built on.</p>
             </div>
           </div>
 
           <div class="process-item">
             <p class="process-num">03</p>
             <div class="process-content">
-              <p class="process-head">Art direction as strategic choice</p>
-              <p class="process-body">The donor app uses a pointillist visual direction: warm, textured, human. This was a deliberate decision to reduce anxiety in a clinical context and build trust with donors contributing to medical research. Not decoration.</p>
+              <p class="process-head">Expand</p>
+              <p class="process-body">Prototyped AI-first product experiences that pushed the goals forward and required designing two distinct brands in parallel — the clinical B2B platform and the warm donor app — while continuing to learn from both user bases. Used the full product design toolkit alongside Claude Code and Cursor to move fast and collaborate directly with engineering, not hand off to them.</p>
             </div>
           </div>
 
@@ -242,8 +254,8 @@
       </div>
     </section>
 
-    <!-- Slide 7 — Roku deep dive -->
-    <section class="slide" data-slide="7">
+    <!-- Slide 6 — Roku deep dive -->
+    <section class="slide" data-slide="6">
       <div class="slide-inner slide-inner--wide">
         <a href="roku.html" class="s-eyebrow">Roku</a>
         <div class="deepdive-grid">
@@ -251,11 +263,11 @@
           <div class="deepdive-cell">
             <div class="deepdive-visual">
               <svg viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="4" y="4" width="72" height="42" rx="4" stroke="#847e65" stroke-width="1.5"/>
-                <line x1="4" y1="34" x2="76" y2="34" stroke="#847e65" stroke-width="1"/>
-                <line x1="28" y1="46" x2="52" y2="46" stroke="#847e65" stroke-width="1.5"/>
-                <line x1="40" y1="34" x2="40" y2="46" stroke="#847e65" stroke-width="1.5"/>
-                <text x="130" y="30" text-anchor="middle" font-family="'Sorts Mill Goudy',Georgia,serif" font-size="22" fill="#847e65">70M+</text>
+                <rect x="4" y="4" width="72" height="42" rx="4" stroke="#5b7d90" stroke-width="1.5"/>
+                <line x1="4" y1="34" x2="76" y2="34" stroke="#5b7d90" stroke-width="1"/>
+                <line x1="28" y1="46" x2="52" y2="46" stroke="#5b7d90" stroke-width="1.5"/>
+                <line x1="40" y1="34" x2="40" y2="46" stroke="#5b7d90" stroke-width="1.5"/>
+                <text x="130" y="30" text-anchor="middle" font-family="'Sorts Mill Goudy',Georgia,serif" font-size="22" fill="#5b7d90">70M+</text>
                 <text x="130" y="44" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#706b6b">active accounts</text>
               </svg>
             </div>
@@ -266,10 +278,10 @@
           <div class="deepdive-cell cell-hidden">
             <div class="deepdive-visual">
               <svg viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="4" y="10" width="84" height="20" rx="3" stroke="#847e65" stroke-width="1.5"/>
-                <text x="46" y="24" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#847e65">Homescreen A/B</text>
-                <rect x="112" y="10" width="84" height="20" rx="3" stroke="#847e65" stroke-width="1.5" stroke-dasharray="4,3"/>
-                <text x="154" y="24" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#847e65">International</text>
+                <rect x="4" y="10" width="84" height="20" rx="3" stroke="#5b7d90" stroke-width="1.5"/>
+                <text x="46" y="24" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#5b7d90">Homescreen A/B</text>
+                <rect x="112" y="10" width="84" height="20" rx="3" stroke="#5b7d90" stroke-width="1.5" stroke-dasharray="4,3"/>
+                <text x="154" y="24" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#5b7d90">International</text>
                 <line x1="88" y1="20" x2="112" y2="20" stroke="#b8b7b7" stroke-width="1"/>
                 <text x="46" y="44" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#706b6b">experiment-driven</text>
                 <text x="154" y="44" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#706b6b">LATAM · APAC · EU</text>
@@ -282,12 +294,12 @@
           <div class="deepdive-cell cell-hidden">
             <div class="deepdive-visual">
               <svg viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="4" y="9" width="84" height="32" rx="4" stroke="#847e65" stroke-width="1.5"/>
-                <text x="46" y="24" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#847e65">US</text>
+                <rect x="4" y="9" width="84" height="32" rx="4" stroke="#5b7d90" stroke-width="1.5"/>
+                <text x="46" y="24" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#5b7d90">US</text>
                 <text x="46" y="36" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#706b6b">no channel scan</text>
                 <text x="100" y="31" text-anchor="middle" font-family="Jost,sans-serif" font-size="16" fill="#b8b7b7">↔</text>
-                <rect x="112" y="9" width="84" height="32" rx="4" stroke="#847e65" stroke-width="1.5" stroke-dasharray="5,3"/>
-                <text x="154" y="24" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#847e65">Global</text>
+                <rect x="112" y="9" width="84" height="32" rx="4" stroke="#5b7d90" stroke-width="1.5" stroke-dasharray="5,3"/>
+                <text x="154" y="24" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#5b7d90">Global</text>
                 <text x="154" y="36" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#706b6b">market-specific</text>
               </svg>
             </div>
@@ -298,7 +310,7 @@
           <div class="deepdive-cell cell-hidden">
             <div class="deepdive-visual">
               <svg viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <text x="80" y="38" text-anchor="middle" font-family="'Sorts Mill Goudy',Georgia,serif" font-size="28" fill="#847e65">15-18%</text>
+                <text x="80" y="38" text-anchor="middle" font-family="'Sorts Mill Goudy',Georgia,serif" font-size="28" fill="#5b7d90">15-18%</text>
                 <text x="80" y="49" text-anchor="middle" font-family="Jost,sans-serif" font-size="7" fill="#706b6b">increase in streaming hours</text>
               </svg>
             </div>
@@ -310,8 +322,8 @@
       </div>
     </section>
 
-    <!-- Slide 8 — Roku process + UI choices -->
-    <section class="slide" data-slide="8">
+    <!-- Slide 7 — Roku process + UI choices -->
+    <section class="slide" data-slide="7">
       <div class="slide-inner slide-inner--wide">
         <p class="s-eyebrow">Process + UI choices</p>
         <div class="process-list">
@@ -344,8 +356,8 @@
       </div>
     </section>
 
-    <!-- Slide 9 — Why Faire -->
-    <section class="slide" data-slide="9">
+    <!-- Slide 8 — Why Faire -->
+    <section class="slide" data-slide="8">
       <div class="slide-inner">
         <h2 class="s-title">Why Faire</h2>
         <p class="faire-line faire-line--lead">There are companies doing wholesale.</p>

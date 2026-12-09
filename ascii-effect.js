@@ -4,7 +4,7 @@
   var ALPHA          = 'abcdefghijklmnopqrstuvwxyz'
   var SWAP_MS        = 52
   var COLOR_GRAY     = '#BFBDB3'
-  var COLOR_GOLD     = '#847e65'
+  var COLOR_GOLD     = '#5b7d90'
   var FONT_GROTESK   = "'Space Grotesk', sans-serif"
   var WEIGHT_GROTESK = '300'
   var SIZE_GROTESK   = '18px'  // Space Grotesk x-height is larger than serif; scale down to match
