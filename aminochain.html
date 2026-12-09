@@ -33,37 +33,7 @@
 
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="case.css">
-  <style>
-    /* ── Bento stat grid (Problem section) ── */
-    .nv-stat-bento {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 2.5rem;
-    }
-    .nv-stat-card {
-      background: var(--color-surface);
-      border: 1px solid var(--color-divider);
-      border-radius: 10px;
-      padding: 28px 24px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .nv-stat-card--wide { grid-column: 1 / -1; }
-    @media (max-width: 600px) {
-      .nv-stat-bento { grid-template-columns: 1fr; }
-      .nv-stat-card--wide { grid-column: 1; }
-    }
-    .nv-body ul {
-      margin: 0;
-      padding-left: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-    .nv-body li { line-height: 1.7; }
-  </style>
+
 </head>
 <body>
   <!-- ─── Nav wrapper (1100px) ────────────────────────── -->
@@ -199,18 +169,18 @@
         </div>
         <div class="nv-stat-bento">
           <div class="nv-stat-card">
-            <span class="nv-n">10%</span>
             <span class="nv-stat-label">median specimen utilization across 276 biobanks. Biobanks targeted 40–55% and achieved 16–21%.</span>
+            <span class="nv-n">10%</span>
             <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6588106" target="_blank" rel="noopener" class="nv-stat-source">Biopreservation and Biobanking, 2019</a>
           </div>
           <div class="nv-stat-card">
-            <span class="nv-n">60%</span>
             <span class="nv-stat-label">of researchers who collect specimens store unused samples</span>
+            <span class="nv-n">60%</span>
             <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10359936" target="_blank" rel="noopener" class="nv-stat-source">Journal of Biorepository Science, 2023</a>
           </div>
           <div class="nv-stat-card nv-stat-card--wide">
-            <span class="nv-n">300–500</span>
             <span class="nv-stat-label">median specimen stockpile per researcher</span>
+            <span class="nv-n">300–500</span>
             <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10359936" target="_blank" rel="noopener" class="nv-stat-source">Journal of Biorepository Science, 2023</a>
           </div>
         </div>

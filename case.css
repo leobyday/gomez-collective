@@ -1722,6 +1722,44 @@
   margin: 0;
 }
 
+/* ─── Stat bento grid ─────────────────────────────────── */
+
+.nv-stat-bento {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 2.5rem;
+}
+
+.nv-stat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-divider);
+  border-radius: 10px;
+  padding: 28px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nv-stat-card--wide { grid-column: 1 / -1; }
+
+@media (max-width: 600px) {
+  .nv-stat-bento { grid-template-columns: 1fr; }
+  .nv-stat-card--wide { grid-column: 1; }
+}
+
+/* ─── Body list (bulleted sections) ───────────────────── */
+
+.nv-body ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.nv-body li { line-height: 1.7; }
+
 /* ─── Stats row ───────────────────────────────────────── */
 
 .nv-stat-row {
