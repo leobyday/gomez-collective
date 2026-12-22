@@ -1149,6 +1149,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  margin-top: clamp(3rem, 8vw, 5rem);
+  margin-bottom: clamp(3rem, 8vw, 5rem);
 }
 
 .case-video-wrap video {
@@ -1693,6 +1695,7 @@
   border-radius: 8px;
   padding: 1.75rem 2rem;
   margin-top: 2rem;
+  margin-bottom: clamp(3rem, 8vw, 5rem);
 }
 
 .nv-t-row {
@@ -1879,6 +1882,7 @@
   display: flex;
   align-items: stretch;
   gap: 2rem;
+  margin-top: clamp(3rem, 8vw, 5rem);
   margin-bottom: 2rem;
 }
 
@@ -2001,6 +2005,21 @@
 
   .nv-tradeoff {
     padding: 1.25rem 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .case-video-wrap {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .case-s4-images {
+    gap: 32px;
+  }
+
+  .nv-stat-row {
+    flex-direction: column;
+    gap: 1.25rem;
   }
 
   .nv-media-grid--phones {
@@ -2058,10 +2077,24 @@
   .nv-tradeoff {
     padding: 1rem;
     margin-top: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .case-video-wrap {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .case-s4-images {
+    gap: 20px;
   }
 
   .nv-t-row {
     gap: 1.25rem;
+  }
+
+  .nv-donor-header {
+    margin-top: 2rem;
   }
 }
 

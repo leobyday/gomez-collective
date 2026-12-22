@@ -458,7 +458,8 @@ html[data-theme="dark"] .work-tabs-row {
 }
 
 .pw-gate__input::placeholder {
-  color: var(--color-dim);
+  color: var(--color-text);
+  opacity: 0.5;
 }
 
 .pw-gate__input:focus {

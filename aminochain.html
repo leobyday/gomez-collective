@@ -85,11 +85,9 @@
       <ol>
         <li><a href="#overview">Overview</a></li>
         <li><a href="#problem">The problem</a></li>
-        <li><a href="#platform">The Platform</a></li>
-        <li><a href="#system">Design system</a></li>
-        <li><a href="#service">Service design</a></li>
-        <li><a href="#pivot">The pivot</a></li>
-        <li><a href="#mobile">The Donor app</a></li>
+        <li><a href="#platform">The platform</a></li>
+        <li><a href="#search">Search and natural language</a></li>
+        <li><a href="#service">Service design and the pivot</a></li>
         <li><a href="#outcome">Outcome</a></li>
       </ol>
     </aside>
@@ -164,24 +162,21 @@
         <p class="nv-label">THE PROBLEM</p>
         <h2>Specimen collection lived offline in legacy tools.</h2>
         <div class="nv-body">
-          <p>Biobanks hold large inventories, and most of those samples sit unused while researchers struggle to find the ones they need.</p>
-          <p>Inventory lived in spreadsheets and phone calls. Biobanks managed donor relationships through spreadsheets and phone calls, so inventory was hard to see and act on. Researchers struggled to search and filter specimens at scale, and each new partner needed a one-off process. Donors needed to trust the process before they would take part.</p>
+          <p>Biobanks hold large inventories, and most samples sit unused while researchers struggle to find the ones they need.</p>
         </div>
         <div class="nv-stat-bento">
           <div class="nv-stat-card">
-            <span class="nv-stat-label">median specimen utilization across 276 biobanks. Biobanks targeted 40–55% and achieved 16–21%.</span>
+            <span class="nv-stat-label">Median utilization across 276 biobanks, 2019 survey.</span>
             <span class="nv-n">10%</span>
             <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6588106" target="_blank" rel="noopener" class="nv-stat-source">Biopreservation and Biobanking, 2019</a>
           </div>
           <div class="nv-stat-card">
-            <span class="nv-stat-label">of researchers who collect specimens store unused samples</span>
+            <span class="nv-stat-label">Of researchers who collect specimens stored unused samples, 2023 survey of 301 U.S. scientists.</span>
             <span class="nv-n">60%</span>
-            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10359936" target="_blank" rel="noopener" class="nv-stat-source">Journal of Biorepository Science, 2023</a>
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10359936" target="_blank" rel="noopener" class="nv-stat-source">iScience, 2023</a>
           </div>
           <div class="nv-stat-card nv-stat-card--wide">
-            <span class="nv-stat-label">median specimen stockpile per researcher</span>
-            <span class="nv-n">300–500</span>
-            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10359936" target="_blank" rel="noopener" class="nv-stat-source">Journal of Biorepository Science, 2023</a>
+            <span class="nv-stat-label">Researchers found specimens through personal connections, and each new partner needed a one-off process.</span>
           </div>
         </div>
       </section>
@@ -191,12 +186,11 @@
         <p class="nv-label">THE PLATFORM</p>
         <h2>A data-dense web experience for procurers and providers.</h2>
         <div class="nv-body">
-          <p>First designer on a product with no design process. I set the foundations with engineering before designing screens.</p>
           <ul>
-            <li><strong>Data and workflows first.</strong> I defined the specimen data schemas and mapped each collection workflow through clinical observation. The service blueprints became the product spec.</li>
-            <li><strong>Table-first for Excel users.</strong> Most users came from spreadsheets, so I kept sorting, filters and grouping by donor.</li>
-            <li><strong>A design system that outlived me.</strong> Built from primitives and semantic tokens, and adopted by an external agency.</li>
-            <li><strong>A deliberate trade-off.</strong> For privacy, the donor side moved to native. I accepted a longer timeline and used it to design the donor experience.</li>
+            <li>Schemas and information architecture were set with engineering before screens.</li>
+            <li>A table-first design for users coming from Excel: sorting, filters, row checkboxes, and grouping by donor.</li>
+            <li>Alpha scope: finding and evaluating specimens, up to but not including payment.</li>
+            <li>A design system built from primitives and semantic tokens, adopted by an external agency.</li>
           </ul>
         </div>
         <div class="case-s4-images case-s4-images--shadow">
@@ -205,12 +199,11 @@
           <img src="assets/02_AminoChain/Product/Marketplace/Product3.png" alt="AminoChain product 3" loading="lazy">
           <img src="assets/02_AminoChain/Product/Marketplace/Product4.png" alt="AminoChain product 4" loading="lazy">
         </div>
-      </section>
-
-      <!-- ─── Design System ─────────────────────────── -->
-      <section class="nv-sec reveal" id="system">
-        <p class="nv-label">DESIGN SYSTEM</p>
-        <h2>One source of truth for a platform that had to feel trustworthy at volume.</h2>
+        <div class="case-video-wrap">
+          <video autoplay muted loop playsinline>
+            <source src="assets/02_AminoChain/videos/AminoChain dashboard load 1440x1024.mp4" type="video/mp4">
+          </video>
+        </div>
         <div class="multiview case-carousel-group">
           <nav class="case-subnav" aria-label="Design system views">
             <button class="case-subnav-btn" data-view="ac-ds-mktg">Marketing site</button>
@@ -250,11 +243,36 @@
         <div class="nv-tradeoff">
           <p class="nv-t-body">As we rebranded, we started with primitives and semantic tokens. New elements got tokenized as they were created, so the system grew alongside the product.</p>
         </div>
+        <div class="nv-tradeoff">
+          <p class="nv-t-head">The Tradeoff</p>
+          <p class="nv-t-body">Cards fit discovery of biobanks and specimens, but most specimen types had one to three owning biobanks, so cards had too little to show. The table was closer to the Excel sheets users already knew, and it was easier to browse.</p>
+        </div>
       </section>
 
-      <!-- ─── Service Design ────────────────────────── -->
+      <!-- ─── Search and natural language ──────────── -->
+      <section class="nv-sec reveal" id="search">
+        <p class="nv-label">SEARCH AND NATURAL LANGUAGE</p>
+        <h2>Designing search for results that aren't deterministic.</h2>
+        <div class="nv-body">
+          <p>Two ways to search: one for complex requests, one for precise lookups.</p>
+          <p>We explored natural language search. A researcher can describe a study in their own words, including sample count, demographics, tissue, preservation, and controls. Plain language produces non-deterministic results, so Ami restates the request as structured criteria, shows each step it takes, and returns results the researcher can check before acting on them.</p>
+          <p>Our data was too complex for free text alone. Diagnoses, anatomical sites, and donor details have many specific terms. The search box scopes to a field first, then suggests terms from the data, so people search real values instead of guessing.</p>
+        </div>
+        <div class="case-video-wrap">
+          <video autoplay muted loop playsinline>
+            <source src="assets/02_AminoChain/videos/AminoChain Ami agent 1440x984.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="case-video-wrap">
+          <video autoplay muted loop playsinline>
+            <source src="assets/02_AminoChain/videos/AminoChain search demo 1440x984.mp4" type="video/mp4">
+          </video>
+        </div>
+      </section>
+
+      <!-- ─── Service design and the pivot ─────────── -->
       <section class="nv-sec reveal" id="service">
-        <p class="nv-label">SERVICE DESIGN</p>
+        <p class="nv-label">SERVICE DESIGN AND THE PIVOT</p>
         <h2>I documented each collection as a repeatable system, not a one-off.</h2>
         <div class="nv-body">
           <p>Each specimen type, skin biopsy, genomics, mail-in swabs, had different environments, different stakeholders, and different compliance requirements. I worked directly with the clinical operations team, observed collections in person, and turned what they knew intuitively into documented workflows the product could support.</p>
@@ -296,12 +314,6 @@
             </div>
           </div>
         </div>
-      </section>
-
-      <!-- ─── Pivot ──────────────────────────────────── -->
-      <section class="nv-sec reveal" id="pivot">
-        <p class="nv-label">THE PIVOT</p>
-        <h2>Web meets native apps for blockchain</h2>
         <div class="case-video-wrap">
           <video autoplay muted loop playsinline>
             <source src="assets/02_AminoChain/Pivot/WebLarge.mp4" type="video/mp4">
@@ -319,13 +331,8 @@
             </div>
           </div>
         </div>
-      </section>
-
-      <!-- ─── Mobile ────────────────────────────────── -->
-      <section class="nv-sec reveal" id="mobile">
-        <p class="nv-label">THE DONOR APP</p>
         <div class="nv-donor-header">
-          <h2>For Donors a space for collections, profile management and a decentralized wallet</h2>
+          <h2>For donors, a space for collections and profile management</h2>
           <div class="nv-donor-gif">
             <img src="assets/02_AminoChain/Phone/Collection-Card (1).gif" alt="Collection card" loading="lazy">
             <div class="nv-donor-gif-mask"></div>
@@ -345,27 +352,35 @@
       <!-- ─── Outcome ────────────────────────────────── -->
       <section class="nv-sec reveal" id="outcome">
         <p class="nv-label">OUTCOME</p>
-        <h2>Before Series A</h2>
+        <h2>Before Series A.</h2>
         <div class="nv-body">
-          <p>The platform scaled to over 500,000 biosamples across more than 20 provider partners. The design system was adopted by the external engineering agency, and the service blueprints became onboarding material for new collection partners.</p>
+          <p>The design system was adopted by the external engineering agency, and the service blueprints became onboarding material for new collection partners.</p>
         </div>
         <div class="nv-stat-row">
           <div class="nv-stat">
-            <span class="nv-n">20+</span>
-            <span class="nv-stat-label">provider partners</span>
+            <span class="nv-n">20</span>
+            <span class="nv-stat-label">biobanks onboarded</span>
           </div>
           <div class="nv-stat">
-            <span class="nv-n">500K+</span>
-            <span class="nv-stat-label">biosamples catalogued</span>
+            <span class="nv-n">500K</span>
+            <span class="nv-stat-label">specimens catalogued</span>
           </div>
           <div class="nv-stat">
-            <span class="nv-n">#7</span>
-            <span class="nv-stat-label">employee to Series A</span>
+            <span class="nv-stat-label">One collection run end to end. Recruitment took longer than planned.</span>
           </div>
         </div>
         <div class="case-video-wrap">
           <video controls muted playsinline>
             <source src="assets/02_AminoChain/Demo_AmionChain_Video.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p class="nv-label" style="margin-top: clamp(3rem, 8vw, 5rem);">THE FUTURE OF BIOBANKING</p>
+        <div class="nv-body">
+          <p>Generative UI surfaces the right information without requiring users to navigate to it. As collections grow and specimen types multiply, the platform can anticipate what a researcher or coordinator needs next and bring it forward. Consent updates arrive inline, sample tracking is visible at a glance, and educational content appears alongside the workflow that needs it.</p>
+        </div>
+        <div class="case-video-wrap">
+          <video autoplay muted loop playsinline>
+            <source src="assets/02_AminoChain/videos/AminoChain dashboard load 1440x1024.mp4" type="video/mp4">
           </video>
         </div>
       </section>
