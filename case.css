@@ -648,6 +648,13 @@
 
 /* ─── Onboarding panel ───────────────────────────────── */
 
+.case-onboarding-scale {
+  transform: scale(0.75);
+  transform-origin: top center;
+  margin-bottom: -93px;
+  width: 100%;
+}
+
 .case-onboarding-stage {
   position: relative;
   width: 100%;
@@ -1273,22 +1280,27 @@
   }
   .case-carousel-img { max-height: 220px; }
 
-  /* Onboarding — stack modal and search bar vertically */
+  /* Onboarding — disable scale, stack vertically */
+  .case-onboarding-scale {
+    transform: none;
+    margin-bottom: 0;
+  }
   .case-onboarding-stage {
     height: auto;
     display: flex;
     flex-direction: column;
     gap: 16px;
+    padding-bottom: 8px;
   }
   .case-modal-stack {
     position: relative;
     left: auto;
     top: auto;
-    width: 60%;
+    width: 72%;
     align-self: center;
     aspect-ratio: 300/270;
   }
-  .case-search-bar-img {
+  .case-search-bar-wrap {
     position: relative;
     bottom: auto;
     left: auto;
