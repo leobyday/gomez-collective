@@ -144,7 +144,7 @@ lightbox.addEventListener('mousemove', e => { if (Math.abs(e.clientX - _lbStartX
 lightbox.addEventListener('click', () => { if (!_lbDragging) closeLightbox(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
-document.querySelectorAll('.case-carousel-img').forEach(img => {
+document.querySelectorAll('.case-carousel-img, .case-phone-img').forEach(img => {
   const wrap = document.createElement('div');
   wrap.className = 'zoom-wrap';
   img.parentNode.insertBefore(wrap, img);
