@@ -1192,7 +1192,7 @@ const LANDING_HTML = `<!DOCTYPE html>
     vscodeCopyName: 'librarypass',
     vscodeCopyUrl:  'https://gomezcollective.com/mcp/librarypass',
     cliCopyBtn:     'claude mcp add librarypass --transport http https://gomezcollective.com/mcp/librarypass',
-    desktopCopyBtn: '{\n  "mcpServers": {\n    "librarypass": {\n      "url": "https://gomezcollective.com/mcp/librarypass"\n    }\n  }\n}',
+    desktopCopyBtn: '{\\n  "mcpServers": {\\n    "librarypass": {\\n      "url": "https://gomezcollective.com/mcp/librarypass"\\n    }\\n  }\\n}',
   }
   Object.keys(copyMap).forEach(function(id) {
     var btn = document.getElementById(id)
@@ -1202,7 +1202,7 @@ const LANDING_HTML = `<!DOCTYPE html>
   })
 
   // Skill file preview + copy
-  var LP_SKILL = "# LibraryPass Skill\n\nLibraryPass is an MCP connector that gives Claude live access to React and UI library data — always current, never stale training data.\n\n**MCP endpoint:** \`https://gomezcollective.com/mcp/librarypass\`\n\n---\n\n## When to use\n\nUse LibraryPass tools any time the work involves:\n- Choosing a React/UI component library\n- Getting accurate installation commands or scaffolding\n- Looking up specific component APIs or props\n- Checking what version of a library to use\n- Comparing libraries (shadcn vs Radix vs MUI, etc.)\n- Getting changelog or migration information\n\nDo NOT rely on training-data guesses for library APIs or install commands — always call the tool instead.\n\n---\n\n## Available tools (already loaded in session)\n\n| Tool | When to call |\n|---|---|\n| \`mcp__librarypass__list\` | Browse all supported libraries |\n| \`mcp__librarypass__recommend\` | Get a recommendation for a use case |\n| \`mcp__librarypass__install\` | Get installation scaffold for a specific library |\n| \`mcp__librarypass__component\` | Look up a specific component's docs/props |\n| \`mcp__librarypass__configure\` | Configuration and setup help |\n| \`mcp__librarypass__request\` | Free-form library questions |"
+  var LP_SKILL = "# LibraryPass Skill\\n\\nLibraryPass is an MCP connector that gives Claude live access to React and UI library data — always current, never stale training data.\\n\\n**MCP endpoint:** \`https://gomezcollective.com/mcp/librarypass\`\\n\\n---\\n\\n## When to use\\n\\nUse LibraryPass tools any time the work involves:\\n- Choosing a React/UI component library\\n- Getting accurate installation commands or scaffolding\\n- Looking up specific component APIs or props\\n- Checking what version of a library to use\\n- Comparing libraries (shadcn vs Radix vs MUI, etc.)\\n- Getting changelog or migration information\\n\\nDo NOT rely on training-data guesses for library APIs or install commands — always call the tool instead.\\n\\n---\\n\\n## Available tools (already loaded in session)\\n\\n| Tool | When to call |\\n|---|---|\\n| \`mcp__librarypass__list\` | Browse all supported libraries |\\n| \`mcp__librarypass__recommend\` | Get a recommendation for a use case |\\n| \`mcp__librarypass__install\` | Get installation scaffold for a specific library |\\n| \`mcp__librarypass__component\` | Look up a specific component's docs/props |\\n| \`mcp__librarypass__configure\` | Configuration and setup help |\\n| \`mcp__librarypass__request\` | Free-form library questions |"
   var lpSkillEl = document.getElementById('lpSkillContent')
   if (lpSkillEl) lpSkillEl.textContent = LP_SKILL
   var lpSkillBtn = document.getElementById('lpSkillCopyBtn')
