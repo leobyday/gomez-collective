@@ -223,10 +223,20 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Jost:wght@300&family=Source+Code+Pro&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&family=Jost:wght@300&family=Source+Code+Pro&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@300;400&family=Titan+One&family=Bungee+Hairline&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="components/company-card.css">
   <style>
+    /* ── Font preview — Titan One + Bungee Hairline (homepage only, excludes hero card) ── */
+    :root {
+      --font-serif: 'Titan One', sans-serif;
+      --font-sans:  'Bungee Hairline', sans-serif;
+    }
+    .hero-card {
+      --font-serif: 'Sorts Mill Goudy', Georgia, serif;
+      --font-sans:  'Geist', 'Jost', sans-serif;
+    }
+
     /* ── Homepage Terminal Hero ─────────────────────────── */
     :root {
       --ht-accent:      #4077ed;
