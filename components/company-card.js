@@ -55,7 +55,7 @@ class CompanyCard extends HTMLElement {
 
     this.innerHTML = `
       <div class="company-desc">
-        <h2 class="company-name">${name}${badge ? `<span class="company-badge">${badge}</span>` : ''}</h2>
+        <h2 class="company-name">${name}${badge ? `<span class="company-badge">${badge}</span>` : ''}${site ? `<a href="${site}" class="company-name-arrow" target="_blank" rel="noopener" aria-label="Visit ${name}"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 15L15 5M15 5H7M15 5V13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : ''}</h2>
         ${category ? `<p class="company-category">${category}</p>` : ''}
         ${bio      ? `<p class="company-bio">${bio}</p>`           : ''}
         ${lang     ? `<p class="company-lang">${lang}</p>`         : ''}

@@ -514,6 +514,15 @@ html[data-theme="dark"] .work-tabs-row {
   object-position: top;
 }
 
+/* AminoChain: show full site without cropping at any viewport */
+.company-thumb--contain video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top center;
+  background: transparent;
+}
+
 /* Spin or Flip: scale video down 20% so full frame is visible */
 .company-thumb--video-sm,
 .company-thumb--video-sm video {
@@ -528,21 +537,6 @@ html[data-theme="dark"] .work-tabs-row {
   object-position: top left;
 }
 
-/* AminoChain: video at 75% width, proportional height, centered */
-.company-thumb--fit {
-  height: 376px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.company-thumb.company-thumb--fit video {
-  width: 75%;
-  height: auto;
-  display: block;
-  object-fit: initial;
-  border-radius: 10px;
-}
 
 dotlottie-player { background: transparent !important; margin-top: 1px; }
 
@@ -591,13 +585,13 @@ dotlottie-player { background: transparent !important; margin-top: 1px; }
   z-index: 2;
 }
 
-/* AminoChain phone — right of video, inside container */
+/* AminoChain phone — mirrors Disney+ positioning */
 .thumb-mobile-wrap--straight {
   bottom: auto;
-  top: 18%;
+  top: 14%;
   right: 4%;
-  width: 24.5%;
-  transform: rotate(0.27deg);
+  width: 23%;
+  transform: rotate(-0.39deg);
   transform-origin: top right;
 }
 
@@ -690,6 +684,22 @@ dotlottie-player { background: transparent !important; margin-top: 1px; }
   height: 16px;
   flex-shrink: 0;
 }
+
+/* Inline arrow next to company name — mobile only */
+.company-name-arrow {
+  display: none;
+  color: var(--color-text);
+  text-decoration: none;
+  flex-shrink: 0;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.company-name-arrow svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+.company-name-arrow:hover { color: #1a3a7a; }
 
 /* ─── Spotify thumbnail ──────────────────────────────── */
 
@@ -847,7 +857,9 @@ dotlottie-player { background: transparent !important; margin-top: 1px; }
 
   .company-thumb img { height: auto; }
 
-  .visit-site-row { justify-content: flex-start; }
+  .visit-site-row { display: none; }
+
+  .company-name-arrow { display: inline-flex; }
 
   /* Image column appears above description on tablet/mobile */
   .company-right {
@@ -863,10 +875,7 @@ dotlottie-player { background: transparent !important; margin-top: 1px; }
   .company-thumb-wrap > .company-thumb { width: 100%; }
 
 
-  .thumb-mobile-wrap--straight {
-    right: -10%;
-    width: 28%;
-  }
+  .thumb-mobile-wrap--straight { right: 0; width: 24%; }
 
   .thumb-mobile-wrap--disney { right: 0; }
 
